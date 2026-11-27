@@ -1,107 +1,1245 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head>
-<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>الرياضيات المتقدمة — الثاني عشر</title>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800&display=swap" rel="stylesheet">
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>٣-١ نهاية الدالة عند نقطة — الصف الثاني عشر (رياضيات متقدمة)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f3eee4;--navy:#163056;--line:#e6dcc8}
-*{box-sizing:border-box;margin:0;padding:0}body{background:var(--bg);font-family:Cairo,Tahoma,sans-serif;color:#1c2d4a}
-button,input,textarea,select{font-family:inherit}.hidden{display:none!important}
-.login{min-height:100dvh;display:grid;place-items:center;padding:20px}
-.box{width:min(420px,100%);background:#fffcf6;border:1px solid var(--line);border-radius:24px;padding:28px 22px;text-align:center}
-.logo{width:118px;height:106px;margin:0 auto 12px;border-radius:18px;overflow:hidden;background:#000;padding:0}
-.logo img{width:100%;height:100%;object-fit:cover;display:block}
-.box h1{font-size:24px;color:var(--navy);line-height:1.4}.brandline{font-size:13px;color:#5b6a80;font-weight:800;margin-top:2px}.brandweb{font-size:12px;color:#2f8a5b;font-weight:800;margin:4px 0 12px;direction:ltr}
-.field{text-align:right;margin-bottom:10px}.field label{display:block;font-size:13px;font-weight:800;margin-bottom:6px}
-.field input,.field select,.area{width:100%;height:44px;border:1px solid #e2d7bf;border-radius:12px;padding:0 12px;font-size:15px;background:#fff}.area{height:auto;min-height:88px;padding:10px}
-.go{width:100%;height:50px;border:0;border-radius:12px;background:var(--navy);color:#fff;font-weight:800;font-size:17px}
-.hint{margin-top:12px;background:#f7f1e4;border-radius:10px;padding:10px;font-size:13px;color:#5b6a80}.err{display:none;color:#b42318;font-weight:800;margin-top:8px}
-.app{min-height:100dvh;padding:12px 12px 150px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
-.brand{display:flex;gap:8px;align-items:center}.brand .logo{width:46px;height:42px;margin:0;border-radius:10px}.brand h2{font-size:16px;line-height:1.25}.brand small{display:block;font-size:11px;color:#5b6a80}
-.actions button{height:34px;border:0;border-radius:999px;padding:0 12px;font-weight:800}.b1{background:#fff;border:1px solid var(--line)!important}.b2{background:var(--navy);color:#fff}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
-.stat{background:#fff;border:1px solid #eee4d0;border-radius:16px;padding:12px;display:flex;justify-content:space-between;align-items:center;min-height:72px}
-.stat b{display:block;font-size:26px;color:var(--navy)}.stat span{font-size:12px;color:#5b6a80;font-weight:800}
-.ico{width:36px;height:36px;border-radius:10px;display:grid;place-items:center}.g{background:#e7f6ee}.y{background:#f8efcf}.l{background:#fff6d8}.bl{background:#eaf2ff}
-.hrow{display:flex;justify-content:space-between;align-items:center;margin:8px 0}
-.badge{background:var(--navy);color:#fff;min-width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font-size:11px;padding:0 6px}
-.acc{background:#fff;border:1px solid #eee4d0;border-radius:16px;overflow:hidden}
-.acc>summary{cursor:pointer;padding:14px 16px;font-weight:800;color:var(--navy);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.acc>summary::-webkit-details-marker{display:none}.ls{margin:0;border:0;border-top:1px solid #f3ead8;border-radius:0}.ls>summary{padding:12px 16px;font-size:15px}
-.id{margin:0;border:0;border-top:1px dashed #efe4cc;border-radius:0;background:#fffcf6}.id>summary{padding:11px 16px;font-size:14px;color:#2c4a73}
-.qlist{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 12px 14px}
-.qnum{min-height:42px;border:1px solid #eadfc6;background:#fff;border-radius:12px;font-weight:800;color:var(--navy)}
-.empty{padding:12px 16px;color:#7a8494;font-size:13px}
-.pop{position:fixed;inset:0;background:rgba(22,48,86,.28);display:grid;place-items:center;padding:16px;z-index:50}
-.qcard{width:min(390px,100%);background:#fffdf8;border:1px solid #e8d7a8;border-radius:22px;padding:16px 14px 14px;box-shadow:0 16px 40px rgba(22,48,86,.18)}
-.qcard.gold{border-color:#e4c56a;background:#fffaf0}
-.qhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
-.kindtag{font-size:12px;font-weight:800;border-radius:999px;padding:5px 10px}
-.kindtag.n{background:#f8efcf;color:#8a6a10}.kindtag.t{background:#e8f6ee;color:#2f8a5b}
-.x{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:#fff}
-.qtxt{text-align:center;font-weight:800;font-size:16px;line-height:1.85;color:var(--navy);padding:8px 4px 12px;border-bottom:1px solid #efe3c4;margin-bottom:10px}
-.qimg{max-width:100%;border-radius:12px;margin:0 auto 8px;display:block}
-.slots{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.slot{min-height:44px;border-radius:14px;font-weight:800;font-size:13px;border:1.5px solid transparent}
-.s-idea{background:#fff3c4;color:#7a5b08;border-color:#f0d36a}.s-given{background:#d9f3e8;color:#1f7a56;border-color:#9ed9bf}.s-steps{background:#dce8fb;color:#1d4f9a;border-color:#9bb8e8}.s-req{background:#fde2c8;color:#9a4b12;border-color:#f0b27a}
-.s-idea.on{background:#e0b423;color:#fff}.s-given.on{background:#2f8a5b;color:#fff}.s-steps.on{background:#2563eb;color:#fff}.s-req.on{background:#163056;color:#fff}
-.slotbox{margin-top:10px;border-radius:14px;padding:12px;font-size:14px;font-weight:700;line-height:1.8}
-.slotbox.idea{background:#fff6d8;color:#7a5b08}.slotbox.given{background:#e7f6ee;color:#1f7a56}.slotbox.steps{background:#eaf2ff;color:#1d4f9a}.slotbox.req{background:#f7f1e4;color:#163056}
-.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;margin:0 4px}
-.frac .num{border-bottom:1.6px solid currentColor;padding:0 4px 1px;font-size:.86em}.frac .den{padding:1px 4px 0;font-size:.86em}
-.nav{position:fixed;bottom:58px;right:0;left:0;background:#fbf8f1;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:10px 6px 12px;z-index:30}
-.nav button{border:0;background:0;font-weight:800;color:#5b6a80;padding:8px}.nav button.on{color:var(--navy)}
-.mask{position:fixed;inset:0;background:rgba(20,30,48,.35);display:grid;place-items:center;padding:12px;z-index:40}
-.sheet{width:min(430px,100%);max-height:92dvh;overflow:auto;background:#fffcf7;border-radius:22px;padding:16px}
-.row{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.cnt{text-align:left;font-size:11px;color:#8a7a62;margin-top:4px}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
-.chip{height:30px;border:1px solid #eadfc6;background:#fff;border-radius:999px;padding:0 10px;font-size:11px;font-weight:800;color:#2c4a73}
-.drop{border:1.5px dashed #d7c9a6;border-radius:12px;padding:12px;text-align:center;background:#fff;margin:8px 0;font-size:13px;font-weight:700;color:#5b6a80}
-.drop input{display:none}.chk{display:flex;align-items:center;gap:8px;font-weight:800;margin:8px 0}
-.foot{display:flex;justify-content:space-between;margin-top:12px}.foot button{height:42px;padding:0 18px;border:0;border-radius:12px;font-weight:800}.gray{background:#ece9e1}
-.toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:999px;z-index:60;font-weight:800}.view{display:none}.view.on{display:block}
-</style></head><body>
-<section class="login" id="login"><div class="box"><div class="logo"><img alt="SmartMathBook"></div>
-<h1>الرياضيات المتقدمة</h1>
-<div class="brandline">الثاني عشر</div>
-<div class="brandline">أ. قحطان الرحبي</div>
-<div class="brandweb">Smartmathbook.com</div>
-<div class="field"><label>الاسم</label><input id="sname" autocomplete="name" placeholder="اكتب اسمك"></div>
-<div class="field"><label>البريد الإلكتروني</label><input id="email" type="email" dir="ltr"></div>
-<div class="field"><label>كلمة المرور</label><input id="pass" type="password"></div>
-<button class="go" id="loginBtn">دخول</button><div class="err" id="err">بيانات غير صحيحة</div>
-<div class="hint">الاسم + البريد + كلمة المرور</div></div></section>
-<section class="app hidden" id="app">
-<nav class="nav"><button class="on" data-view="home">الرئيسية</button><button type="button" id="btnBook">كتاب النشاط</button><button id="out">خروج</button></nav>
-<div class="top" id="topBar"><div class="brand"><div class="logo"><img alt="SMB"></div><div><h2>الرياضيات المتقدمة</h2><small>الثاني عشر — أ. قحطان الرحبي</small><small id="who">Smartmathbook.com</small></div></div>
-<div class="actions"><button class="b1" id="btnSearch">بحث</button><button class="b2 hidden" id="btnAdd">إضافة</button></div></div>
-<div id="view-home" class="view on"><div class="stats">
-<div class="stat"><div><b id="nTan">٠</b><span>تنويع</span></div><div class="ico g">▦</div></div>
-<div class="stat"><div><b id="nNew">٠</b><span>جديدة</span></div><div class="ico y">★</div></div>
-<div class="stat"><div><b id="nIdea">٠</b><span>أفكار</span></div><div class="ico l">💡</div></div>
-<div class="stat"><div><b id="nAll">٠</b><span>مسائل</span></div><div class="ico bl">📋</div></div></div>
-<div class="hrow"><strong>الوحدة — الدرس — الفكرة — رقم السؤال</strong><span class="badge" id="nBadge">٠</span></div>
-<div id="homeCards"></div></div>
-</section>
-<div class="pop hidden" id="pop"><div class="qcard" id="popCard"></div></div>
-<div class="mask hidden" id="addM"><div class="sheet">
-<div class="row"><h3>إضافة مسألة</h3><button class="x" data-close="addM">×</button></div>
-<div class="grid2"><div class="field"><label>الوحدة</label><select id="punit"><option>الوحدة الأولى: القياس الدائري</option></select></div>
-<div class="field"><label>الدرس</label><select id="plesson"><option value="1-1">١-١</option><option value="1-2">١-٢</option><option value="1-3">١-٣</option></select></div></div>
-<div class="field"><label>نص المسألة</label><textarea class="area" id="ptxt" maxlength="300"></textarea><div class="cnt"><span id="pcnt">٠</span> / ٣٠٠</div></div>
-<div class="chips"><button type="button" class="chip" data-idea="تحويل درجة إلى راديان">تحويل درجة إلى راديان</button><button type="button" class="chip" data-idea="طول القوس">طول القوس</button><button type="button" class="chip" data-idea="مساحة القطاع">مساحة القطاع</button></div>
-<label class="drop">ارفع صورة<input type="file" id="pimg" accept="image/*"></label>
-<img id="pprev" class="qimg hidden" alt="">
-<div class="grid2"><div class="field"><label>الفكرة</label><input id="pidea"></div><div class="field"><label>المعطيات</label><input id="pgiven"></div><div class="field"><label>الخطوات</label><input id="psteps"></div><div class="field"><label>المطلوب</label><input id="preq"></div></div>
-<label class="chk"><input type="checkbox" id="pnew"> فكرة جديدة</label>
-<div class="foot"><button class="gray" data-close="addM">إلغاء</button><button class="b2" id="save">حفظ</button></div></div></div>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="js/firebase-config.js"></script>
-<script src="questions-data.js"></script>
-<script src="questions-l23.js"></script>
-<script src="js/logo.js"></script>
-<script src="js/app.js?v=14"></script>
-</body></html>
+:root{--teal:#2f7896;--teal2:#e6f1f6;--orange:#e9a23b;--ink:#1f2937;--left:#2563eb;--right:#dc2626;--lim:#16a34a;--muted:#6b7280}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Tajawal','Cairo','Segoe UI',sans-serif;background:#34444f;color:var(--ink);direction:rtl;-webkit-text-size-adjust:100%}
+.top{position:sticky;top:0;z-index:50;background:#22303a;color:#fff;padding:8px 12px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;box-shadow:0 2px 8px #0005}
+.top b{margin-left:10px;font-size:15px}
+.top a{color:#fff;text-decoration:none;font-size:13px;background:#ffffff1a;padding:5px 10px;border-radius:20px;white-space:nowrap}
+.top a:hover{background:var(--orange)}
+.board{max-width:1120px;margin:14px auto 90px;background-color:#fdfdfb;background-image:linear-gradient(#eef2f5 1px,transparent 1px),linear-gradient(90deg,#eef2f5 1px,transparent 1px);background-size:28px 28px;border:14px solid #8b6b4c;border-radius:12px;box-shadow:0 10px 30px #0007,inset 0 0 0 2px #6d5139;padding:22px 26px}
+.hero h1{color:var(--teal);margin:0 0 4px;font-size:30px}
+.hero h2{color:var(--teal);margin:0;font-size:22px;font-weight:700}
+.hero .en{direction:ltr;text-align:left;color:var(--teal);opacity:.8;font-weight:700}
+.hero p{color:var(--muted);margin:6px 0 0}
+.sec{position:relative;margin:26px 0;padding:18px 18px 22px;background:#ffffffd9;border:2px solid #dde5ea;border-radius:16px}
+.tag{display:inline-block;background:var(--orange);color:#fff;font-weight:800;padding:4px 14px;border-radius:4px;font-size:18px}
+.sec h3{color:var(--teal);font-size:23px;margin:10px 0 8px}
+.q{background:var(--teal2);border-right:6px solid var(--teal);padding:10px 14px;border-radius:8px;font-size:19px;font-weight:700;margin:10px 0}
+.q::before{content:"❓ سؤال المعلم: ";color:var(--teal)}
+.lbl{font-weight:800;color:var(--teal);margin:14px 0 6px;font-size:17px}
+.teach{min-height:170px;border:2.5px dashed #b8c6cf;border-radius:12px;margin:10px 0;position:relative;background:#fff}
+.teach::after{content:"مساحة شرح المعلم ✍️";position:absolute;top:6px;right:12px;color:#b3c0c8;font-size:13px}
+.steps{border:2px solid #cfe0e8;border-radius:12px;background:#fbfeff;padding:10px 12px;cursor:pointer;margin:10px 0}
+.steps .sh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.steps .sh span{color:var(--teal);font-weight:800}
+.step{display:none;padding:8px 10px;margin:6px 0;border-right:4px solid var(--orange);background:#fff;border-radius:6px;font-size:18px;line-height:2;animation:pop .35s ease}
+.step.on{display:block}
+@keyframes pop{from{opacity:0;transform:translateY(-6px)}to{opacity:1}}
+.btn{font-family:inherit;border:0;border-radius:8px;padding:7px 14px;font-size:15px;font-weight:700;cursor:pointer;background:var(--teal);color:#fff}
+.btn.o{background:var(--orange)}.btn.g{background:#e5e7eb;color:#374151}
+.lim{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15;margin:0 3px}
+.lim .lt{font-weight:700;letter-spacing:1px;padding:0 3px;border-bottom:1.5px solid currentColor}
+.lim .lb{font-size:.72em;white-space:nowrap}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.2;margin:0 3px}
+.fr>span:first-child{border-bottom:2px solid currentColor;padding:0 5px}
+.fr>span{padding:0 5px}
+sup{font-size:.65em}
+.math{font-size:19px}
+.big{font-size:22px;font-weight:700}
+.hl{background:#fff3cd;padding:0 5px;border-radius:4px}
+.L{color:var(--left);font-weight:800}.R{color:var(--right);font-weight:800}.G{color:var(--lim);font-weight:800}
+.rule{border:2.5px solid var(--lim);background:#f0fdf4;border-radius:12px;padding:10px 14px;margin:10px 0;font-size:19px}
+.rule b{color:var(--lim)}
+table.nt{border-collapse:collapse;margin:8px 0;font-size:17px}
+table.nt th,table.nt td{border:1.5px solid #64748b;padding:6px 10px;text-align:center}
+table.nt th{background:#9fb5c8}
+/* explorer */
+.exp{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;margin:12px 0;align-items:start}
+@media(max-width:820px){.exp{grid-template-columns:1fr}}
+.eg{background:#fff;border:2px solid #d5e0e6;border-radius:12px;padding:8px}
+.eg canvas{width:100%;height:320px;display:block;touch-action:pan-y}
+.ctrl{display:flex;gap:8px;align-items:center;margin-top:6px}
+.ctrl input{flex:1;accent-color:var(--orange)}
+.ro{font-size:15px;margin-top:6px;line-height:1.9}
+.ro div{padding:2px 8px;border-radius:6px}
+.ro .rl{background:#eff6ff}.ro .rr{background:#fef2f2}
+.et{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+table.vt{border-collapse:collapse;font-size:16px;min-width:170px}
+table.vt th,table.vt td{border:1.5px solid #64748b;padding:5px 8px;text-align:center}
+table.vt th{background:#9fb5c8}
+table.vt .cap th{background:#87a2b8}
+table.vt tr.L td:first-child{color:var(--left)}table.vt tr.R td:first-child{color:var(--right)}
+table.vt td{background:#fff;min-width:80px;cursor:pointer}
+table.vt td.hid{color:#fff;background:#f8fafc}
+table.vt td.hid span{background:var(--orange);color:#fff;border-radius:6px;padding:1px 10px;font-weight:800}
+table.vt td.giv{background:#f1f5f9;font-weight:700}
+table.vt td.new{animation:flash .8s}
+@keyframes flash{from{background:#fde68a}to{background:#fff}}
+.tbar{display:flex;justify-content:center;gap:8px;margin-top:8px;width:100%}
+/* exercises */
+.ex{border-top:2px dashed #e2e8f0;padding-top:12px;margin-top:14px}
+.exn{display:inline-block;background:var(--teal);color:#fff;font-weight:800;border-radius:6px;padding:1px 10px;margin-left:6px}
+.sub{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#e5e7eb;font-weight:800;margin-left:6px}
+.item{margin:10px 0;font-size:18px;line-height:2}
+.tap{display:block;border:2px dashed #cbd5e1;border-radius:10px;padding:8px 12px;margin:6px 0;cursor:pointer;min-height:46px;background:#fff}
+.tap .a{display:none}
+.tap::before{content:"👆 اضغط لإظهار الحل";color:#94a3b8;font-size:15px}
+.tap.on::before{content:none}
+.tap.on{border-style:solid;border-color:var(--lim);background:#f0fdf4}
+.tap.on .a{display:block;animation:pop .35s}
+.note{color:var(--muted);font-size:15px}
+.quiz{background:#fff;border:2px solid #e2e8f0;border-radius:12px;padding:10px 14px;margin:8px 0}
+.quiz .qq{font-weight:700;font-size:18px;margin-bottom:6px;line-height:2}
+.quiz .ops{display:flex;gap:8px;flex-wrap:wrap}
+.quiz button{font-family:inherit;font-size:17px;border:2px solid #cbd5e1;background:#fff;border-radius:10px;padding:6px 16px;cursor:pointer}
+.quiz button.ok{border-color:var(--lim);background:#dcfce7}
+.quiz button.no{border-color:var(--right);background:#fee2e2;animation:shake .3s}
+.quiz .fb{margin-top:6px;font-weight:700;min-height:1.4em}
+@keyframes shake{25%{transform:translateX(4px)}75%{transform:translateX(-4px)}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:700px){.two{grid-template-columns:1fr}}
+.pw{display:inline-flex;align-items:center;gap:2px;vertical-align:middle;margin:0 4px}
+.pw .br{font-size:2.6em;line-height:1;font-weight:300;transform:scaleX(.7)}
+.pw .cs{display:flex;flex-direction:column;gap:2px;font-size:.95em}
+.pbs{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.pb.on{background:var(--orange)!important;color:#fff!important}
+.pro div{padding:4px 8px;border-radius:6px;background:#f8fafc;margin:3px 0;font-size:15px;line-height:1.9}
+.by{display:inline-block;margin:8px 0 2px;background:var(--teal);color:#fff;font-weight:800;padding:4px 14px;border-radius:20px;font-size:16px}
+/* ink */
+canvas.ink{position:absolute;top:0;left:0;pointer-events:none;z-index:20}
+.pen{position:fixed;bottom:12px;left:12px;z-index:100;background:#22303af2;border-radius:14px;padding:6px;display:flex;gap:5px;align-items:center;box-shadow:0 4px 14px #0006}
+.pen button{width:36px;height:36px;border-radius:50%;border:2px solid transparent;cursor:pointer;font-size:17px;background:#ffffff22;color:#fff}
+.pen button.sel{border-color:#fff;box-shadow:0 0 0 2px var(--orange)}
+.pen .c{width:28px;height:28px}
+.pen .hl{width:32px;height:32px;font-size:15px;border-radius:8px}
+.pen.min > :not(.tog){display:none}
+.foot{text-align:center;color:var(--muted);font-size:14px;margin-top:20px}
+</style>
+</head>
+<body>
+
+<nav class="top">
+  <b>٣-١ نهاية الدالة</b>
+  <a href="#i1">١ مفهوم النهاية</a>
+  <a href="#i2">٢ صيغة النهاية</a>
+  <a href="#i3">٣ كثيرة الحدود</a>
+  <a href="#i4">٤ الدالة النسبية</a>
+  <a href="#ta">تمارين ٣-١ أ</a>
+  <a href="#tb">تمارين ٣-١ ب</a>
+  <a href="#i5">٥ متعددة القواعد</a>
+  <a href="#tc">تمارين ٣-١ جـ</a>
+  <a href="#i6">٦ عند اللانهاية</a>
+  <a href="#i6a">٦ أ: أنواع الدالة النسبية</a>
+  <a href="#t2">تمارين ٣-٢</a>
+  <a href="#i6b">٦ تكملة: +∞ و −∞</a>
+  <a href="#i7">٧ خواص النهايات</a>
+  <a href="#t3">تمارين ٣-٣</a>
+  <a href="#i8">٨ الاتصال</a>
+  <a href="#t4">تمارين ٣-٤</a>
+  <a href="#rv">مراجعة الوحدة</a>
+</nav>
+
+<main class="board">
+  <header class="hero">
+    <h1>النهايات: ٣-١ نهاية الدالة عند نقطة ← ٣-٤ الاتصال</h1>
+    <div class="en">Limit of the function at a Point</div>
+    <div class="by">من إعداد: أ. قحطان الرحبي</div>
+    <h2>٣-١ أ كثيرة الحدود • ٣-١ ب النسبية • ٣-١ جـ المعرّفة بأكثر من قاعدة • ٣-٢ عند اللانهاية • ٣-٣ خواص النهايات • ٣-٤ الاتصال • مراجعة الوحدة الثالثة</h2>
+    <p>الصف الثاني عشر — الرياضيات المتقدمة — سبورة تفاعلية: حرّك المؤشّر ▶ لترى النقاط تقترب على الرسم، واضغط خلايا الجداول لإظهار القيم.</p>
+  </header>
+
+  <!-- ===== IDEA 1 ===== -->
+  <section class="sec" id="i1">
+    <span class="tag">الفكرة ١</span>
+    <h3>ماذا تعني «نهاية الدالة» عند نقطة؟</h3>
+    <div class="q">ماذا يحدث لقيم الدالة ع(س) = س<sup>٢</sup> + ١ عندما تقترب قيم س من ٢ دون أن تساويها؟</div>
+    <div class="lbl">مثال: الرسم والجدول مترابطان</div>
+    <div class="exp" data-cfg="i1"></div>
+    <div class="teach"></div>
+    <div class="steps">
+      <div class="step">من <span class="L">جهة اليسار</span> (س &lt; ٢): س = ١٫٩ ، ١٫٩٩ ، ١٫٩٩٩ ⟸ ع(س) = ٤٫٦١ ، ٤٫٩٦٠١ ، ٤٫٩٩٦٠٠١ … تقترب من <span class="G">٥</span></div>
+      <div class="step">من <span class="R">جهة اليمين</span> (س &gt; ٢): س = ٢٫١ ، ٢٫٠١ ، ٢٫٠٠١ ⟸ ع(س) = ٥٫٤١ ، ٥٫٠٤٠١ ، ٥٫٠٠٤٠٠١ … تقترب من <span class="G">٥</span></div>
+      <div class="step">نكتب ذلك بصيغة النهاية: <span class="big">[[lim:س ← ٢]] (س<sup>٢</sup> + ١) = ٥</span> وتُقرأ: «نهاية ع(س) عندما س تؤول إلى ٢ تساوي ٥»</div>
+      <div class="step">النهاية تصف القيمة التي <span class="hl">تقترب</span> منها قيم الدالة كلما اقتربت س من العدد، وليست بالضرورة قيمة الدالة عند العدد نفسه.</div>
+    </div>
+    <div class="lbl">تدرّب</div>
+    <div class="quiz" data-ans="2"><div class="qq">قدّر: [[lim:س ← ١]] (٣س + ٢) = ؟</div><div class="ops"><button>٣</button><button>٤</button><button>٥</button><button>٦</button></div><div class="fb"></div></div>
+  </section>
+
+  <!-- ===== IDEA 2 ===== -->
+  <section class="sec" id="i2">
+    <span class="tag">الفكرة ٢</span>
+    <h3>النهاية من جهة واحدة، وكتابة «صيغة النهاية»</h3>
+    <div class="q">كيف نترجم العبارة اللفظية إلى رموز؟ ومتى تكون النهاية موجودة؟</div>
+    <table class="nt">
+      <tr><th>العبارة اللفظية</th><th>معناها</th><th>الصيغة</th></tr>
+      <tr><td>س تقترب من أ من <span class="L">جهة اليسار</span> / القيم <b>المتزايدة</b> لـ س تقترب من أ</td><td>س &lt; أ</td><td class="math">[[lim:س ← أ<sup>−</sup>]] د(س)</td></tr>
+      <tr><td>س تقترب من أ من <span class="R">جهة اليمين</span> / قيم س <b>تتناقص</b> لتقترب من أ</td><td>س &gt; أ</td><td class="math">[[lim:س ← أ<sup>+</sup>]] د(س)</td></tr>
+      <tr><td>س تؤول إلى أ من <span class="G">الجهتين</span></td><td>س ≠ أ</td><td class="math">[[lim:س ← أ]] د(س)</td></tr>
+    </table>
+    <div class="rule"><b>قاعدة:</b> [[lim:س ← أ]] د(س) = ل &nbsp;موجودة ⟺&nbsp; [[lim:س ← أ<sup>−</sup>]] د(س) = [[lim:س ← أ<sup>+</sup>]] د(س) = ل</div>
+    <div class="lbl">مثال: اكتب باستخدام صيغة النهاية: «تقترب قيمة الدالة ل(س) من ٤ عندما تتناقص قيم س لتقترب من ٥»</div>
+    <div class="teach"></div>
+    <div class="steps">
+      <div class="step">«تتناقص» تعني أن قيم س تبدأ أكبر من ٥ وتنزل نحوه: ٥٫١ ، ٥٫٠١ ، ٥٫٠٠١ …</div>
+      <div class="step">قيم أكبر من ٥ ⟸ الاقتراب من <span class="R">جهة اليمين</span> ⟸ نضع الإشارة <b>+</b></div>
+      <div class="step"><span class="big">[[lim:س ← ٥<sup>+</sup>]] ل(س) = ٤</span></div>
+    </div>
+    <div class="lbl">تدرّب</div>
+    <div class="quiz" data-ans="0"><div class="qq">«عندما تقترب القيم المتزايدة لـ س من ٢» نكتب:</div><div class="ops"><button>س ← ٢<sup>−</sup></button><button>س ← ٢<sup>+</sup></button><button>س ← ٢</button></div><div class="fb"></div></div>
+    <div class="quiz" data-ans="1"><div class="qq">المعنى اللفظي لـ [[lim:س ← ٤<sup>−</sup>]] م(س) = ٣ هو:</div><div class="ops"><button>عندما تقترب س من ٣ من اليسار تقترب م(س) من ٤</button><button>عندما تقترب س من ٤ من اليسار تقترب م(س) من ٣</button><button>عندما تقترب س من ٤ من اليمين تقترب م(س) من ٣</button></div><div class="fb"></div></div>
+  </section>
+
+  <!-- ===== IDEA 3 ===== -->
+  <section class="sec" id="i3">
+    <span class="tag">الفكرة ٣ — ٣-١ أ</span>
+    <h3>نهاية الدالة كثيرة الحدود</h3>
+    <div class="q">هل نحتاج دائماً إلى الجداول لإيجاد نهاية كثيرة الحدود؟</div>
+    <div class="lbl">مثال: أوجد [[lim:س ← ٢]] ق(س) حيث ق(س) = س<sup>٣</sup> − ٢س + ١</div>
+    <div class="exp" data-cfg="i3"></div>
+    <div class="teach"></div>
+    <div class="steps">
+      <div class="step">من الجدولين: القيم من <span class="L">اليسار</span> ومن <span class="R">اليمين</span> تقترب من <span class="G">٥</span></div>
+      <div class="step">التعويض المباشر: ق(٢) = ٢<sup>٣</sup> − ٢(٢) + ١ = ٨ − ٤ + ١ = <span class="G">٥</span> — نفس النتيجة!</div>
+      <div class="step">السبب: منحنى كثيرة الحدود متصل (لا قفزات ولا فجوات)، فالقيمة التي تقترب منها الدالة هي قيمتها عند النقطة.</div>
+      <div class="step"><div class="rule" style="margin:0"><b>نهاية كثيرة الحدود:</b> [[lim:س ← أ]] ق(س) = ق(أ)</div></div>
+    </div>
+    <div class="lbl">تدرّب</div>
+    <div class="quiz" data-ans="0"><div class="qq">[[lim:س ← −١]] (٢س<sup>٢</sup> + س − ٣) = ؟</div><div class="ops"><button>−٢</button><button>٠</button><button>−٦</button><button>٢</button></div><div class="fb"></div></div>
+  </section>
+
+  <!-- ===== IDEA 4 ===== -->
+  <section class="sec" id="i4">
+    <span class="tag">الفكرة ٤ — ٣-١ ب</span>
+    <h3>نهاية الدالة النسبية</h3>
+    <div class="q">ماذا لو كانت الدالة غير معرّفة عند النقطة؟ هل يمكن أن تكون لها نهاية؟</div>
+    <div class="lbl">مثال ١: د(س) = [[fr:س<sup>٢</sup> − ٩|س − ٣]] ، أوجد [[lim:س ← ٣]] د(س)</div>
+    <div class="exp" data-cfg="i4"></div>
+    <div class="teach"></div>
+    <div class="steps">
+      <div class="step">التعويض المباشر: د(٣) = [[fr:٩ − ٩|٣ − ٣]] = [[fr:٠|٠]] ⟸ الدالة <b>غير معرّفة</b> عند س = ٣</div>
+      <div class="step">من الجدولين: القيم من الجهتين تقترب من <span class="G">٦</span></div>
+      <div class="step">بالتحليل: [[fr:(س − ٣)(س + ٣)|س − ٣]] = س + ٣ ، س ≠ ٣ ⟸ تقترب من ٣ + ٣ = <span class="G">٦</span></div>
+      <div class="step">على الرسم: خط مستقيم فيه <b>«ثقب»</b> عند النقطة (٣ ، ٦)</div>
+      <div class="step"><div class="rule" style="margin:0"><b>الخلاصة:</b> [[lim:س ← ٣]] د(س) = ٦ — النهاية قد تكون موجودة حتى لو كانت الدالة غير معرّفة عند النقطة.</div></div>
+    </div>
+    <div class="lbl">مثال ٢: متى لا تكون النهاية موجودة؟ ك(س) = [[fr:١|س]] عند س ← ٠</div>
+    <div class="exp" data-cfg="i4b"></div>
+    <div class="teach"></div>
+    <div class="steps">
+      <div class="step">من <span class="R">اليمين</span>: ١٠ ، ١٠٠ ، ١٠٠٠ … تكبر بلا حدود</div>
+      <div class="step">من <span class="L">اليسار</span>: −١٠ ، −١٠٠ ، −١٠٠٠ … تصغر بلا حدود</div>
+      <div class="step">لا تقترب القيم من عدد واحد ⟸ [[lim:س ← ٠]] [[fr:١|س]] <b>غير موجودة</b></div>
+    </div>
+    <div class="lbl">تدرّب</div>
+    <div class="quiz" data-ans="2"><div class="qq">[[lim:س ← ٢]] [[fr:س<sup>٢</sup> − ٤|س − ٢]] = ؟</div><div class="ops"><button>٠</button><button>٢</button><button>٤</button><button>غير موجودة</button></div><div class="fb"></div></div>
+  </section>
+
+  <!-- ===== EXERCISES A ===== -->
+  <section class="sec" id="ta">
+    <span class="tag">تمارين ٣-١ أ</span> <span class="note">(كتاب النشاط ص ٥٧ – ٥٩)</span>
+
+    <div class="ex">
+      <div class="item"><span class="exn">١</span> اكتب كلًّا من العبارات الآتية باستخدام صيغة النهاية:</div>
+      <div class="item"><span class="sub">أ</span>قيمة الدالة هـ(س) تقترب من ١ كلما اقتربت قيمة س من ٣ من جهة اليمين.
+        <span class="tap"><span class="a"><span class="big">[[lim:س ← ٣<sup>+</sup>]] هـ(س) = ١</span> <span class="note">— «من جهة اليمين» ⟸ الإشارة +</span></span></span></div>
+      <div class="item"><span class="sub">ب</span>عندما تقترب القيم المتزايدة لـ س من الصفر، تقترب قيمة الدالة ع(س) من −١
+        <span class="tap"><span class="a"><span class="big">[[lim:س ← ٠<sup>−</sup>]] ع(س) = −١</span> <span class="note">— القيم المتزايدة أصغر من الصفر وتصعد نحوه ⟸ من جهة اليسار</span></span></span></div>
+      <div class="item"><span class="sub">ج</span>تقترب الدالة ك(س) من ٦ عندما تتناقص قيم س لتقترب من −٢
+        <span class="tap"><span class="a"><span class="big">[[lim:س ← −٢<sup>+</sup>]] ك(س) = ٦</span> <span class="note">— القيم المتناقصة أكبر من −٢ ⟸ من جهة اليمين</span></span></span></div>
+      <div class="item"><span class="sub">د</span>عندما تؤول س إلى ٩ من جهة اليسار، ومن جهة اليمين، فإن قيمة الدالة ر(س) تؤول إلى ٢٩
+        <span class="tap"><span class="a"><span class="big">[[lim:س ← ٩]] ر(س) = ٢٩</span> <span class="note">— من الجهتين ⟸ بدون إشارة</span></span></span></div>
+    </div>
+
+    <div class="ex">
+      <div class="item"><span class="exn">٢</span> عبّر لفظيًّا عن معنى كل نهاية من النهايتين الآتيتين:</div>
+      <div class="two">
+        <div class="item"><span class="sub">أ</span><span class="math">[[lim:س ← ٧<sup>−</sup>]] د(س) = −٨</span>
+          <span class="tap"><span class="a">عندما تقترب قيم س من ٧ من <span class="L">جهة اليسار</span> (قيم أصغر من ٧)، تقترب قيم الدالة د(س) من −٨</span></span></div>
+        <div class="item"><span class="sub">ب</span><span class="math">[[lim:س ← −١<sup>+</sup>]] هـ(س) = ١</span>
+          <span class="tap"><span class="a">عندما تقترب قيم س من −١ من <span class="R">جهة اليمين</span> (قيم أكبر من −١)، تقترب قيم الدالة هـ(س) من ١</span></span></div>
+      </div>
+    </div>
+
+    <div class="ex">
+      <div class="item"><span class="exn">٣</span> أكمل الجدولين الآتيين لتقدّر قيمة [[lim:س ← ٣]] ع(س) ، حيث ع(س) = ١٢ − س − س<sup>٢</sup></div>
+      <div class="exp" data-cfg="a3"></div>
+      <div class="steps">
+        <div class="step">مثال تعويض: ع(٢٫٩) = ١٢ − ٢٫٩ − (٢٫٩)<sup>٢</sup> = ١٢ − ٢٫٩ − ٨٫٤١ = ٠٫٦٩</div>
+        <div class="step"><span class="L">من اليسار:</span> ٠٫٦٩ ، ٠٫٣٤٧٥ ، ٠٫٠٦٩٩ ⟸ تقترب من ٠</div>
+        <div class="step"><span class="R">من اليمين:</span> −٠٫٧١ ، −٠٫٣٥٢٥ ، −٠٫٠٧٠١ ⟸ تقترب من ٠</div>
+        <div class="step"><span class="big">[[lim:س ← ٣]] ع(س) = ٠</span> <span class="note">(تحقق: ع(٣) = ١٢ − ٣ − ٩ = ٠)</span></div>
+      </div>
+    </div>
+
+    <div class="ex">
+      <div class="item"><span class="exn">٤</span> أنشئ الجداول لتقدّر قيمة [[lim:س ← ١]] ق(س) ، حيث ق(س) = س<sup>٣</sup> + ٣س<sup>٢</sup> − ٨س + ٥</div>
+      <div class="exp" data-cfg="a4"></div>
+      <div class="steps">
+        <div class="step">نختار قيمًا قريبة من ١ من الجهتين: ٠٫٩ ، ٠٫٩٩ ، ٠٫٩٩٩ و ١٫١ ، ١٫٠١ ، ١٫٠٠١</div>
+        <div class="step">مثال: ق(٠٫٩) = ٠٫٧٢٩ + ٢٫٤٣ − ٧٫٢ + ٥ = ٠٫٩٥٩</div>
+        <div class="step"><span class="L">من اليسار:</span> ٠٫٩٥٩ ، ٠٫٩٩٠٦ ، ٠٫٩٩٩٠ ⟸ تقترب من ١ &nbsp; | &nbsp; <span class="R">من اليمين:</span> ١٫١٦١ ، ١٫٠١٠٦ ، ١٫٠٠١٠ ⟸ تقترب من ١</div>
+        <div class="step"><span class="big">[[lim:س ← ١]] ق(س) = ١</span> <span class="note">(تحقق: ق(١) = ١ + ٣ − ٨ + ٥ = ١)</span></div>
+      </div>
+    </div>
+
+    <div class="ex">
+      <div class="item"><span class="exn">٥</span> استخدم الجداول لتقدّر قيمة [[lim:س ← −٢٧]] د(س) ، حيث د(س) = [[fr:س|٣]] + ١٠</div>
+      <div class="exp" data-cfg="a5"></div>
+      <div class="steps">
+        <div class="step">مثال: د(−٢٧٫١) = [[fr:−٢٧٫١|٣]] + ١٠ ≈ −٩٫٠٣٣ + ١٠ ≈ ٠٫٩٦٧</div>
+        <div class="step"><span class="L">من اليسار:</span> ٠٫٩٦٦٧ ، ٠٫٩٩٦٧ ، ٠٫٩٩٩٧ ⟸ تقترب من ١ &nbsp; | &nbsp; <span class="R">من اليمين:</span> ١٫٠٣٣٣ ، ١٫٠٠٣٣ ، ١٫٠٠٠٣ ⟸ تقترب من ١</div>
+        <div class="step"><span class="big">[[lim:س ← −٢٧]] د(س) = ١</span> <span class="note">(تحقق: −٩ + ١٠ = ١)</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== EXERCISES B ===== -->
+  <section class="sec" id="tb">
+    <span class="tag">تمارين ٣-١ ب</span> <span class="note">(كتاب النشاط ص ٦٠ – ٦١)</span>
+
+    <div class="ex">
+      <div class="item"><span class="exn">١</span> لتكن الدالة د(س) = [[fr:٢١ + ٤س − س<sup>٢</sup>|س + ٣]] :</div>
+      <div class="item"><span class="sub">أ</span>بيّن أن الدالة د(س) غير معرّفة عند س = −٣ ، اشرح إجابتك.</div>
+      <div class="steps">
+        <div class="step">البسط: ٢١ + ٤(−٣) − (−٣)<sup>٢</sup> = ٢١ − ١٢ − ٩ = ٠</div>
+        <div class="step">المقام: −٣ + ٣ = ٠</div>
+        <div class="step">د(−٣) = [[fr:٠|٠]] ⟸ قسمة على صفر ⟸ الدالة <b>غير معرّفة</b> عند س = −٣</div>
+      </div>
+      <div class="item"><span class="sub">ب</span>استخدم الجداول لإيجاد نهاية د(س) عندما تقترب س من −٣ من جهة: (١) اليسار &nbsp; (٢) اليمين</div>
+      <div class="exp" data-cfg="b1"></div>
+      <div class="steps">
+        <div class="step">(١) <span class="L">من اليسار:</span> ١٠٫١ ، ١٠٫٠١ ، ١٠٫٠٠١ ⟸ [[lim:س ← −٣<sup>−</sup>]] د(س) = ١٠</div>
+        <div class="step">(٢) <span class="R">من اليمين:</span> ٩٫٩ ، ٩٫٩٩ ، ٩٫٩٩٩ ⟸ [[lim:س ← −٣<sup>+</sup>]] د(س) = ١٠</div>
+      </div>
+      <div class="item"><span class="sub">ج</span>بيّن سبب وجود نهاية للدالة د(س) عند س = −٣</div>
+      <div class="steps">
+        <div class="step">لأن النهاية من اليسار = النهاية من اليمين = ١٠</div>
+        <div class="step">إذن <span class="big">[[lim:س ← −٣]] د(س) = ١٠</span> رغم أن د(−٣) غير معرّفة</div>
+        <div class="step"><span class="note">توضيح بالتحليل:</span> [[fr:−(س − ٧)(س + ٣)|س + ٣]] = ٧ − س ، س ≠ −٣ ⟸ ٧ − (−٣) = ١٠ (خط مستقيم فيه ثقب عند (−٣ ، ١٠))</div>
+      </div>
+    </div>
+
+    <div class="ex">
+      <div class="item"><span class="exn">٢</span> لتكن الدالة هـ(س) = [[fr:٧س − ٤س<sup>٣</sup>|س]] — أنشأت خديجة الجدولين الآتيين لمعرفة نهاية هـ(س) عندما تقترب س من الصفر:</div>
+      <div class="exp" data-cfg="b2"></div>
+      <div class="item"><span class="sub">أ</span>احسب قيم كل من أ ، ب ، جـ ، د.</div>
+      <div class="steps">
+        <div class="step">تبسيط: هـ(س) = [[fr:س(٧ − ٤س<sup>٢</sup>)|س]] = ٧ − ٤س<sup>٢</sup> ، س ≠ ٠</div>
+        <div class="step">أ = هـ(٠٫٥) = ٧ − ٤(٠٫٢٥) = ٧ − ١ = <b>٦</b></div>
+        <div class="step">ب = هـ(٠٫٠٠١) = ٧ − ٤(٠٫٠٠٠٠٠١) = <b>٦٫٩٩٩٩٩٦</b></div>
+        <div class="step">جـ = هـ(−٠٫٥) = ٧ − ١ = <b>٦</b> &nbsp; ، &nbsp; د = هـ(−٠٫٠٠١) = <b>٦٫٩٩٩٩٩٦</b></div>
+      </div>
+      <div class="item"><span class="sub">ب</span>استخدم النتائج من الجدولين لتقدّر قيمة [[lim:س ← ٠]] هـ(س)</div>
+      <div class="steps">
+        <div class="step">القيم من الجهتين: ٦ ، ٦٫٩٦ ، ٦٫٩٩٩٦ ، ٦٫٩٩٩٩٩٦ ⟸ تقترب من ٧</div>
+        <div class="step"><span class="big">[[lim:س ← ٠]] هـ(س) = ٧</span></div>
+      </div>
+    </div>
+
+    <div class="ex">
+      <div class="item"><span class="exn">٣</span> لتكن الدالة ف(س) = [[fr:٣|س]] + ١١ :</div>
+      <div class="item"><span class="sub">أ</span>أكمل الجدولين الآتيين مبيّنًا قيم ف(س) عندما تقترب س من الصفر من جهة اليمين، ومن جهة اليسار:</div>
+      <div class="exp" data-cfg="b3"></div>
+      <div class="steps">
+        <div class="step">مثال: ف(٠٫٠٥) = [[fr:٣|٠٫٠٥]] + ١١ = ٦٠ + ١١ = ٧١</div>
+        <div class="step"><span class="R">من اليمين:</span> ٤١ ، ٧١ ، ٣١١ ، ٦١١ ، ٣٠١١ ، ٦٠١١</div>
+        <div class="step"><span class="L">من اليسار:</span> −١٩ ، −٤٩ ، −٢٨٩ ، −٥٨٩ ، −٢٩٨٩ ، −٥٩٨٩</div>
+      </div>
+      <div class="item"><span class="sub">ب</span>هل يمكن إيجاد قيمة للنهايتين الآتيتين؟ فسّر إجابتك.</div>
+      <div class="two">
+        <div class="item">(١) <span class="math">[[lim:س ← ٠<sup>+</sup>]] ف(س)</span><span class="tap"><span class="a">لا يمكن؛ لأن قيم ف(س) تزداد بلا حدود (تؤول إلى +∞) ولا تقترب من عدد حقيقي محدد.</span></span></div>
+        <div class="item">(٢) <span class="math">[[lim:س ← ٠<sup>−</sup>]] ف(س)</span><span class="tap"><span class="a">لا يمكن؛ لأن قيم ف(س) تتناقص بلا حدود (تؤول إلى −∞) ولا تقترب من عدد حقيقي محدد.</span></span></div>
+      </div>
+      <div class="item"><span class="sub">ج</span>ماذا تستنتج حول [[lim:س ← ٠]] ف(س)؟<span class="tap"><span class="a">[[lim:س ← ٠]] ف(س) <b>غير موجودة</b>؛ لأن القيم لا تقترب من عدد واحد، فمن اليمين ← +∞ ومن اليسار ← −∞.</span></span></div>
+      <div class="item"><span class="sub">د</span>اكتب معادلة خط التقارب الرأسي لمنحنى الدالة ص = [[fr:٣|س]] + ١١<span class="tap"><span class="a"><span class="big">س = ٠</span> <span class="note">— المقام يساوي صفرًا عند س = ٠، والقيم تكبر أو تصغر بلا حدود بالقرب منه.</span></span></span></div>
+    </div>
+
+    <div class="ex">
+      <div class="item"><span class="exn">٤</span> لتكن الدالة د(س) = [[fr:٢س − ٤|س − ٢]] :</div>
+      <div class="pg" data-cfg="b4"></div>
+      <div class="item"><span class="sub">أ</span>ما قيمة س التي تكون عندها د(س) غير معرّفة؟</div>
+      <div class="steps"><div class="step">المقام = ٠ ⟸ س − ٢ = ٠ ⟸ <b>س = ٢</b></div><div class="step">عندها د(٢) = [[fr:٠|٠]] ⟸ غير معرّفة</div></div>
+      <div class="item"><span class="sub">ب</span>ما هي إحداثيات الفجوة في منحنى الدالة د(س)؟</div>
+      <div class="steps"><div class="step">د(س) = [[fr:٢(س − ٢)|س − ٢]] = ٢ ، س ≠ ٢</div><div class="step">المنحنى خط أفقي ص = ٢ فيه فجوة عند س = ٢</div><div class="step">إحداثيات الفجوة: <span class="big">(٢ ، ٢)</span></div></div>
+    </div>
+
+    <div class="ex">
+      <div class="item"><span class="exn">٥</span> إذا علمت أن منحنى الدالة د(س) = [[fr:س<sup>٢</sup> − ٢٥|س − ٥]] هو مستقيم ميله ١، ومقطعه من المحور الصادي ٥، ويتضمن فجوة عند النقطة (أ ، ب). فأوجد قيمتي أ ، ب.</div>
+      <div class="pg" data-cfg="b5"></div>
+      <div class="steps">
+        <div class="step">د(س) = [[fr:(س − ٥)(س + ٥)|س − ٥]] = س + ٥ ، س ≠ ٥ <span class="note">(مستقيم ميله ١ ومقطعه ٥ ✓)</span></div>
+        <div class="step">الفجوة حيث المقام = ٠ ⟸ س = ٥ ⟸ <b>أ = ٥</b></div>
+        <div class="step">ب = ٥ + ٥ = <b>١٠</b> ⟸ الفجوة عند (٥ ، ١٠)</div>
+      </div>
+    </div>
+
+    <div class="ex">
+      <div class="item"><span class="exn">٦</span> إذا علمت أن منحنى الدالة د(س) = [[fr:س(س<sup>٢</sup> + س − ٤٢)|س<sup>٢</sup> − ٦س]] هو مستقيم يتضمن فجوتين، فأوجد إحداثيات النقطتين حيث توجد الفجوتان.</div>
+      <div class="pg" data-cfg="b6"></div>
+      <div class="steps">
+        <div class="step">البسط: س(س + ٧)(س − ٦) &nbsp; ، &nbsp; المقام: س(س − ٦)</div>
+        <div class="step">د(س) = [[fr:س(س + ٧)(س − ٦)|س(س − ٦)]] = س + ٧ ، س ≠ ٠ ، س ≠ ٦</div>
+        <div class="step">عند س = ٠ : ص = ٠ + ٧ = ٧ ⟸ الفجوة الأولى <b>(٠ ، ٧)</b></div>
+        <div class="step">عند س = ٦ : ص = ٦ + ٧ = ١٣ ⟸ الفجوة الثانية <b>(٦ ، ١٣)</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== IDEA 5 ===== -->
+  <section class="sec" id="i5">
+    <span class="tag">الفكرة ٥ — ٣-١ جـ</span>
+    <h3>نهاية الدالة المعرّفة بأكثر من قاعدة</h3>
+    <div class="q">عند نقطة «الانتقال» بين قاعدتين: كيف نعرف هل النهاية موجودة؟</div>
+    <div class="lbl">مثال ١: [[pw:د(س)|س + ١ ، س &lt; ٢|٥ − س ، س ≥ ٢]] &nbsp; أوجد [[lim:س ← ٢]] د(س)</div>
+    <div class="pg" data-cfg="p1"></div>
+    <div class="teach"></div>
+    <div class="steps">
+      <div class="step">من <span class="L">اليسار</span> (س &lt; ٢) نستخدم القاعدة س + ١ : [[lim:س ← ٢<sup>−</sup>]] د(س) = ٢ + ١ = ٣</div>
+      <div class="step">من <span class="R">اليمين</span> (س &gt; ٢) نستخدم القاعدة ٥ − س : [[lim:س ← ٢<sup>+</sup>]] د(س) = ٥ − ٢ = ٣</div>
+      <div class="step">اليسرى = اليمنى ⟸ <span class="big">[[lim:س ← ٢]] د(س) = ٣</span> &nbsp;(وأيضًا د(٢) = ٣)</div>
+    </div>
+    <div class="lbl">مثال ٢: [[pw:ر(س)|س + ١ ، س ≤ ١|٤ − س ، س &gt; ١]] &nbsp; ابحث في [[lim:س ← ١]] ر(س)</div>
+    <div class="pg" data-cfg="p2"></div>
+    <div class="teach"></div>
+    <div class="steps">
+      <div class="step">من <span class="L">اليسار</span>: [[lim:س ← ١<sup>−</sup>]] ر(س) = ١ + ١ = ٢</div>
+      <div class="step">من <span class="R">اليمين</span>: [[lim:س ← ١<sup>+</sup>]] ر(س) = ٤ − ١ = ٣</div>
+      <div class="step">٢ ≠ ٣ ⟸ [[lim:س ← ١]] ر(س) <b>غير موجودة</b> (قفزة)، مع أن ر(١) = ٢ معرّفة.</div>
+      <div class="step"><div class="rule" style="margin:0"><b>على الرسم:</b> الدائرة المفرغة ○ نقطة غير مشمولة، والدائرة المظللة ● هي قيمة الدالة. قيمة الدالة عند النقطة <b>لا تؤثر</b> في وجود النهاية.</div></div>
+    </div>
+    <div class="lbl">تدرّب</div>
+    <div class="quiz" data-ans="1"><div class="qq">إذا كانت [[pw:ق(س)|٢س ، س &lt; ٣|س + ٣ ، س ≥ ٣]] فإن [[lim:س ← ٣]] ق(س) = ؟</div><div class="ops"><button>٣</button><button>٦</button><button>٩</button><button>غير موجودة</button></div><div class="fb"></div></div>
+  </section>
+
+  <!-- ===== EXERCISES C ===== -->
+  <section class="sec" id="tc">
+    <span class="tag">تمارين ٣-١ جـ</span> <span class="note">(كتاب النشاط ص ٦٤ – ٦٨)</span>
+
+    <div class="ex">
+      <div class="item"><span class="exn">١</span> يبيّن الرسم منحنى الدالة ك(س) في المجال ٠ ≤ س ≤ ٨ . صف باستخدام الرموز الرياضية سلوك الدالة من حيث إنها: معرّفة أم لا، نهايتها موجودة أم لا، عندما:</div>
+      <div class="pg" data-cfg="c1"></div>
+      <div class="two">
+        <div class="item"><span class="sub">أ</span>س = ٣<span class="tap"><span class="a">ك(٣) <b>غير معرّفة</b> (دائرة مفرغة)<br>[[lim:س ← ٣<sup>−</sup>]] ك(س) = ٢ ، [[lim:س ← ٣<sup>+</sup>]] ك(س) = ٢<br>⟸ [[lim:س ← ٣]] ك(س) = ٢ <b>موجودة</b></span></span></div>
+        <div class="item"><span class="sub">ب</span>س = ٥<span class="tap"><span class="a">ك(٥) = ٤ <b>معرّفة</b><br>[[lim:س ← ٥<sup>−</sup>]] ك(س) = ٤ ، [[lim:س ← ٥<sup>+</sup>]] ك(س) = ١<br>٤ ≠ ١ ⟸ [[lim:س ← ٥]] ك(س) <b>غير موجودة</b></span></span></div>
+      </div>
+    </div>
+
+    <div class="ex">
+      <div class="item"><span class="exn">٢</span> يبيّن الرسم منحنى الدالتين م(س)، ن(س) في المجال ٠ ≤ س ≤ ٨ . صف باستخدام الرموز الرياضية أوجه التشابه وأوجه الاختلاف بين قيمتي الدالتين، ونهايتيهما عند س = ٣</div>
+      <div class="pg" data-cfg="c2"></div>
+      <div class="steps">
+        <div class="step"><b style="color:#312e81">م(س):</b> م(٣) غير معرّفة ، [[lim:س ← ٣<sup>−</sup>]] م(س) = ٤ ، [[lim:س ← ٣<sup>+</sup>]] م(س) = ٤ ⟸ [[lim:س ← ٣]] م(س) = ٤</div>
+        <div class="step"><b style="color:#16a34a">ن(س):</b> ن(٣) = ٥ ، [[lim:س ← ٣<sup>−</sup>]] ن(س) = ١ ، [[lim:س ← ٣<sup>+</sup>]] ن(س) = ٥ ⟸ [[lim:س ← ٣]] ن(س) غير موجودة</div>
+        <div class="step"><b>التشابه:</b> لكل من الدالتين نهاية من جهة اليسار ونهاية من جهة اليمين عند س = ٣</div>
+        <div class="step"><b>الاختلاف:</b> م غير معرّفة عند ٣ ولكن نهايتها موجودة (= ٤)، أما ن فمعرّفة عند ٣ (= ٥) ولكن نهايتها غير موجودة.</div>
+      </div>
+    </div>
+
+    <div class="ex">
+      <div class="item"><span class="exn">٣</span> يبيّن الرسم منحنى الدالة ك(س) المعرّفة بأكثر من قاعدة. يوجد خطأ واحد في كل عبارة من العبارات الخمس. أعد كتابة كل عبارة مصحّحًا الخطأ.</div>
+      <div class="pg" data-cfg="c3"></div>
+      <div class="item"><span class="sub">أ</span>يبيّن الرسم الدالة في المجال −٢ &lt; س &lt; ٦<span class="tap"><span class="a">الصواب: يبيّن الرسم الدالة في المجال <b>−٢ &lt; س ≤ ٦</b> <span class="note">(النقطة (٦ ، ١) مظللة)</span></span></span></div>
+      <div class="item"><span class="sub">ب</span>ك(س) = ١ في المجال −٢ &lt; س ≤ ٦<span class="tap"><span class="a">الصواب: ك(س) = ١ في المجال <b>−٢ &lt; س ≤ ١</b></span></span></div>
+      <div class="item"><span class="sub">ج</span>ك(س) = −[[fr:٤|٥]]س + [[fr:٢٧|٥]] ، في المجال ١ &lt; س ≤ ٦<span class="tap"><span class="a">الصواب: ك(س) = −[[fr:٤|٥]]س + <b>[[fr:٢٩|٥]]</b><br><span class="note">الميل = [[fr:١ − ٥|٦ − ١]] = −[[fr:٤|٥]] ، والمستقيم يمر بـ (١ ، ٥): ٥ = −[[fr:٤|٥]] + ب ⟸ ب = [[fr:٢٩|٥]]</span></span></span></div>
+      <div class="item"><span class="sub">د</span>[[lim:س ← ١<sup>−</sup>]] ك(س) = ١ ، ولكن [[lim:س ← ١<sup>+</sup>]] ك(س) غير موجودة.<span class="tap"><span class="a">الصواب: [[lim:س ← ١<sup>−</sup>]] ك(س) = ١ ، ولكن <b>[[lim:س ← ١]] ك(س) غير موجودة</b> <span class="note">(لأن النهاية من اليمين موجودة وتساوي ٥ ≠ ١)</span></span></span></div>
+      <div class="item"><span class="sub">هـ</span>[[lim:س ← ١]] ك(س) = [[fr:١ + ٥|٢]] = ٣<span class="tap"><span class="a">الصواب: <b>[[lim:س ← ١]] ك(س) غير موجودة</b> لأن النهاية من اليسار (١) ≠ النهاية من اليمين (٥). لا نأخذ متوسط النهايتين.</span></span></div>
+    </div>
+
+    <div class="ex">
+      <div class="item"><span class="exn">٤</span> يبيّن الرسم منحنى الدالة ع(س) المعرّفة بأكثر من قاعدة:</div>
+      <div class="pg" data-cfg="c4"></div>
+      <div class="item"><span class="sub">أ</span>استخدم المنحنى لتجد كلًّا ممّا يأتي:</div>
+      <div class="two">
+        <div class="item">(١) ع(١)<span class="tap"><span class="a">ع(١) = ٣ <span class="note">(النقطة المظللة)</span></span></span></div>
+        <div class="item">(٢) [[lim:س ← ١<sup>−</sup>]] ع(س)<span class="tap"><span class="a">= ٤</span></span></div>
+        <div class="item">(٣) [[lim:س ← ١<sup>+</sup>]] ع(س)<span class="tap"><span class="a">= ٢</span></span></div>
+      </div>
+      <div class="item"><span class="sub">ب</span>ما الخلاصة التي يمكن أن تستنتجها من الجزئية (أ) ذات صلة بـ [[lim:س ← ١]] ع(س)؟<span class="tap"><span class="a">[[lim:س ← ١]] ع(س) <b>غير موجودة</b> لأن النهاية من اليسار (٤) ≠ النهاية من اليمين (٢)، وقيمة الدالة ع(١) = ٣ لا تؤثر في ذلك.</span></span></div>
+    </div>
+
+    <div class="ex">
+      <div class="item"><span class="exn">٥</span> يبيّن الرسم منحنى كل من الدالتين ل(س)، ك(س):</div>
+      <div class="pg" data-cfg="c5"></div>
+      <div class="item"><span class="sub">أ</span>أوجد قيمة كل ممّا يأتي:</div>
+      <div class="two">
+        <div class="item">(١) ك(٢)<span class="tap"><span class="a">ك(٢) = −٢ <span class="note">(النقطة المنفردة المظللة)</span></span></span></div>
+        <div class="item">(٢) [[lim:س ← ٢<sup>−</sup>]] ك(س)<span class="tap"><span class="a">= ٤</span></span></div>
+        <div class="item">(٣) [[lim:س ← ٣<sup>−</sup>]] ل(س)<span class="tap"><span class="a">= −٣</span></span></div>
+        <div class="item">(٤) [[lim:س ← ٥<sup>+</sup>]] ل(س)<span class="tap"><span class="a">= −٣</span></span></div>
+      </div>
+      <div class="item"><span class="sub">ب</span>انسخ العبارات الآتية، واستخدم المتباينات لإكمال كلٍّ منها:</div>
+      <div class="two">
+        <div class="item">(١) ل(س) غير معرّفة على الفترة ٣ … س … ٥<span class="tap"><span class="a"><b>٣ ≤ س &lt; ٥</b> <span class="note">(ل(٣) دائرة مفرغة، ل(٥) مظللة)</span></span></span></div>
+        <div class="item">(٢) ك(س) غير معرّفة على الفترة ٢ … س … ٣<span class="tap"><span class="a"><b>٢ &lt; س &lt; ٣</b> <span class="note">(ك(٢) = −٢ ، ك(٣) = ٣ معرّفتان)</span></span></span></div>
+      </div>
+      <div class="item"><span class="sub">ج</span>أوجد كل قيم س الصحيحة في المجال −٣ &lt; س &lt; ١٠ ، حيث يكون كل مما يأتي غير موجود:</div>
+      <div class="two">
+        <div class="item">(١) نهاية ل(س)<span class="tap"><span class="a"><b>س = ٣ ، ٤ ، ٥</b><br><span class="note">عند ٣ لا توجد دالة من اليمين، وعند ٤ الدالة غير معرّفة حولها، وعند ٥ لا توجد دالة من اليسار. (عند ٦ توجد فجوة لكن النهاية موجودة)</span></span></span></div>
+        <div class="item">(٢) نهاية ك(س)<span class="tap"><span class="a"><b>س = ٢ ، ٣</b><br><span class="note">عند ٢ لا توجد دالة من اليمين، وعند ٣ لا توجد دالة من اليسار.</span></span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== IDEA 6 ===== -->
+  <section class="sec" id="i6">
+    <span class="tag">الفكرة ٦ — ٣-٢</span>
+    <h3>نهاية الدالة النسبية عند اللانهاية (س ← ±∞)</h3>
+    <div class="q">ماذا يحدث لقيم الدالة عندما تكبر قيم س كثيرًا جدًّا، أو تصغر كثيرًا جدًّا؟</div>
+    <div class="lbl">مثال: د(س) = [[fr:٢س + ١|س − ٣]] ، أوجد [[lim:س ← ±∞]] د(س)</div>
+    <div class="pg" data-cfg="n1"></div>
+    <div class="teach"></div>
+    <div class="steps">
+      <div class="step">من الجدول: س = ١٠ ، ١٠٠ ، ١٠٠٠ ، ١٠٠٠٠ ⟸ د(س) = ٣ ، ٢٫٠٧٢٢ ، ٢٫٠٠٧ ، ٢٫٠٠٠٧ … تقترب من ٢</div>
+      <div class="step">جبريًّا: نقسم البسط والمقام على أعلى قوة لـ س في المقام (س): د(س) = [[fr:٢ + ١÷س|١ − ٣÷س]]</div>
+      <div class="step">بما أن [[lim:س ← ±∞]] [[fr:١|س]] = ٠ ⟸ النهاية = [[fr:٢ + ٠|١ − ٠]] = <span class="G">٢</span></div>
+      <div class="step">على الرسم: المستقيم ص = ٢ خط تقارب أفقي، و س = ٣ خط تقارب رأسي.</div>
+      <div class="step"><div class="rule" style="margin:0"><b>قاعدة سريعة</b> للدالة النسبية عند س ← ±∞ :<br>• درجة البسط = درجة المقام ⟸ النهاية = [[fr:معامل أكبر قوة في البسط|معامل أكبر قوة في المقام]]<br>• درجة البسط &lt; درجة المقام ⟸ النهاية = ٠<br>• درجة البسط &gt; درجة المقام ⟸ النهاية غير موجودة (تؤول إلى ±∞)</div></div>
+    </div>
+    <div class="lbl">تدرّب</div>
+    <div class="quiz" data-ans="1"><div class="qq">[[lim:س ← ∞]] [[fr:٤س<sup>٢</sup> − ١|٢س<sup>٢</sup> + س]] = ؟</div><div class="ops"><button>٤</button><button>٢</button><button>٠</button><button>غير موجودة</button></div><div class="fb"></div></div>
+    <div class="quiz" data-ans="1"><div class="qq">[[lim:س ← −∞]] [[fr:٥س + ٣|س<sup>٣</sup>]] = ؟</div><div class="ops"><button>٥</button><button>٠</button><button>٣</button><button>غير موجودة</button></div><div class="fb"></div></div>
+  </section>
+  <!-- ===== IDEA 6a ===== -->
+  <section class="sec" id="i6a">
+    <span class="tag">الفكرة ٦ (أ) — ٣-٢</span>
+    <h3>أنواع نهاية الدالة النسبية (كثيرة حدود ÷ كثيرة حدود) عند ±∞</h3>
+    <div class="q">كيف نعرف نهاية الدالة النسبية عند ±∞ بمجرد المقارنة بين درجة البسط ودرجة المقام؟</div>
+    <div class="rule"><b>الطريقة العامة:</b> نقسم كل حدود البسط والمقام على أعلى قوة لـ س في المقام، ثم نستخدم أن [[lim:س ← ±∞]] [[fr:ك|س<sup>ن</sup>]] = ٠ لكل عدد ثابت ك ، ن &gt; ٠</div>
+
+    <!-- النوع الأول -->
+    <div class="lbl" style="font-size:20px;margin-top:18px">النوع الأول: درجة البسط = درجة المقام</div>
+    <div class="lbl">مثال ١: د(س) = [[fr:٦س<sup>٢</sup> − س + ٢|٣س<sup>٢</sup> + ٤]] ، أوجد [[lim:س ← ±∞]] د(س)</div>
+    <div class="pg" data-cfg="ty1"></div>
+    <div class="teach"></div>
+    <div class="steps">
+      <div class="step">درجة البسط = ٢ ، درجة المقام = ٢ ⟸ الدرجتان متساويتان</div>
+      <div class="step">نقسم على س<sup>٢</sup>: د(س) = [[fr:٦ − ١÷س + ٢÷س<sup>٢</sup>|٣ + ٤÷س<sup>٢</sup>]]</div>
+      <div class="step">عندما س ← ±∞ تؤول الكسور إلى ٠ ⟸ النهاية = [[fr:٦ − ٠ + ٠|٣ + ٠]] = [[fr:٦|٣]] = <span class="G">٢</span></div>
+      <div class="step">مثال سريع: [[lim:س ← ±∞]] [[fr:٥ − ٢س|٤س + ١]] = [[fr:−٢|٤]] = <span class="G">−[[fr:١|٢]]</span></div>
+    </div>
+    <div class="rule"><b>الخلاصة (النوع الأول):</b> النهاية = [[fr:معامل أكبر قوة في البسط|معامل أكبر قوة في المقام]] ، وهي <b>العدد نفسه</b> عند +∞ و −∞ ، والمستقيم ص = هذا العدد خط تقارب أفقي.</div>
+
+    <!-- النوع الثاني -->
+    <div class="lbl" style="font-size:20px;margin-top:22px">النوع الثاني: درجة البسط &gt; درجة المقام</div>
+    <div class="lbl">مثال ٢: هـ(س) = [[fr:٢س<sup>٢</sup> + ١|س − ١]] ، ابحث في [[lim:س ← ±∞]] هـ(س)</div>
+    <div class="pg" data-cfg="ty2"></div>
+    <div class="teach"></div>
+    <div class="steps">
+      <div class="step">درجة البسط = ٢ أكبر من درجة المقام = ١</div>
+      <div class="step">نقسم على س: هـ(س) = [[fr:٢س + ١÷س|١ − ١÷س]] ⟸ عندما تكون ∣س∣ كبيرة جدًّا تتصرّف مثل [[fr:٢س<sup>٢</sup>|س]] = ٢س</div>
+      <div class="step">[[lim:س ← +∞]] هـ(س) = <span class="G">+∞</span> &nbsp; ، &nbsp; [[lim:س ← −∞]] هـ(س) = <span class="G">−∞</span> ⟸ النهاية غير موجودة</div>
+      <div class="step">الفرق بين الدرجتين = ١ (فردي) ⟸ النهايتان مختلفتان في الإشارة</div>
+    </div>
+    <div class="lbl">مثال ٣: ك(س) = [[fr:س<sup>٣</sup>|س + ٢]]</div>
+    <div class="pg" data-cfg="ty2b"></div>
+    <div class="teach"></div>
+    <div class="steps">
+      <div class="step">درجة البسط ٣ ، درجة المقام ١ ⟸ الفرق = ٢ (زوجي)</div>
+      <div class="step">تتصرّف الدالة مثل [[fr:س<sup>٣</sup>|س]] = س<sup>٢</sup> ، و س<sup>٢</sup> موجبة دائمًا</div>
+      <div class="step">[[lim:س ← +∞]] ك(س) = <span class="G">+∞</span> &nbsp; ، &nbsp; [[lim:س ← −∞]] ك(س) = <span class="G">+∞</span> ⟸ النهاية غير موجودة (والإشارة نفسها)</div>
+    </div>
+    <div class="rule"><b>الخلاصة (النوع الثاني):</b> النهاية <b>غير موجودة</b> (تؤول إلى +∞ أو −∞)، ولا يوجد خط تقارب أفقي.<br>• لمعرفة الإشارة نقسم الحد الأكبر في البسط على الحد الأكبر في المقام.<br>• إذا كان فرق الدرجتين <b>فرديًّا</b> ⟸ إشارتان مختلفتان عند +∞ و −∞ ، وإذا كان <b>زوجيًّا</b> ⟸ الإشارة نفسها.</div>
+
+    <!-- النوع الثالث -->
+    <div class="lbl" style="font-size:20px;margin-top:22px">النوع الثالث: درجة البسط &lt; درجة المقام</div>
+    <div class="lbl">مثال ٤: ع(س) = [[fr:٣س + ٢|س<sup>٢</sup> + ١]] ، أوجد [[lim:س ← ±∞]] ع(س)</div>
+    <div class="pg" data-cfg="ty3"></div>
+    <div class="teach"></div>
+    <div class="steps">
+      <div class="step">درجة البسط = ١ أصغر من درجة المقام = ٢</div>
+      <div class="step">نقسم على س<sup>٢</sup>: ع(س) = [[fr:٣÷س + ٢÷س<sup>٢</sup>|١ + ١÷س<sup>٢</sup>]]</div>
+      <div class="step">عندما س ← ±∞ : النهاية = [[fr:٠ + ٠|١ + ٠]] = <span class="G">٠</span></div>
+      <div class="step">مثال سريع: [[lim:س ← ±∞]] [[fr:٧س<sup>٢</sup> − ١|٢س<sup>٤</sup> + س]] = <span class="G">٠</span></div>
+    </div>
+    <div class="rule"><b>الخلاصة (النوع الثالث):</b> النهاية = <b>٠</b> عند +∞ و −∞ ، ومحور السينات (ص = ٠) خط تقارب أفقي.</div>
+
+    <!-- جدول المقارنة -->
+    <div class="lbl" style="font-size:20px;margin-top:22px">📋 ملخّص الأنواع الثلاثة</div>
+    <table class="nt">
+      <tr><th>النوع</th><th>المقارنة بين الدرجتين</th><th>[[lim:س ← ±∞]] د(س)</th><th>خط التقارب الأفقي</th></tr>
+      <tr><td>الأول</td><td>درجة البسط = درجة المقام</td><td>[[fr:معامل أكبر قوة في البسط|معامل أكبر قوة في المقام]]</td><td>ص = ذلك العدد</td></tr>
+      <tr><td>الثاني</td><td>درجة البسط &gt; درجة المقام</td><td>غير موجودة (±∞)</td><td>لا يوجد</td></tr>
+      <tr><td>الثالث</td><td>درجة البسط &lt; درجة المقام</td><td>٠</td><td>ص = ٠</td></tr>
+    </table>
+
+    <div class="lbl">تدرّب</div>
+    <div class="quiz" data-ans="0"><div class="qq">[[lim:س ← ∞]] [[fr:٩س<sup>٣</sup> − ٢س|٣ − ٣س<sup>٣</sup>]] = ؟</div><div class="ops"><button>−٣</button><button>٣</button><button>٠</button><button>غير موجودة</button></div><div class="fb"></div></div>
+    <div class="quiz" data-ans="2"><div class="qq">[[lim:س ← −∞]] [[fr:٤س + ١١|س<sup>٢</sup> − ٥]] = ؟</div><div class="ops"><button>٤</button><button>−٤</button><button>٠</button><button>غير موجودة</button></div><div class="fb"></div></div>
+    <div class="quiz" data-ans="1"><div class="qq">[[lim:س ← −∞]] [[fr:س<sup>٢</sup> + ٣|س − ٢]] = ؟</div><div class="ops"><button>+∞</button><button>−∞</button><button>١</button><button>٠</button></div><div class="fb"></div></div>
+    <div class="quiz" data-ans="0"><div class="qq">ما نوع الدالة [[fr:٨ − س<sup>٥</sup>|٢س<sup>٥</sup> + س<sup>٢</sup>]] ؟ وما نهايتها عند ±∞ ؟</div><div class="ops"><button>النوع الأول ، −[[fr:١|٢]]</button><button>النوع الثالث ، ٠</button><button>النوع الثاني ، غير موجودة</button></div><div class="fb"></div></div>
+  </section>
+
+
+  <!-- ===== EXERCISES 3-2 ===== -->
+  <section class="sec" id="t2">
+    <span class="tag">تمارين ٣-٢</span> <span class="note">(كتاب النشاط ص ٦٩ – ٧٠)</span>
+    <div class="ex">
+      <div class="item"><span class="exn">١</span> أوجد نهاية كلٍّ مما يأتي عندما (س ← ±∞):</div>
+      <div class="two">
+        <div class="item"><span class="sub">أ</span>د(س) = ٨ + [[fr:١|س]]<span class="tap"><span class="a">٨ + ٠ = <b>٨</b></span></span></div>
+        <div class="item"><span class="sub">ب</span>د(س) = [[fr:٩|س<sup>٢</sup>]] − ٢<span class="tap"><span class="a">٠ − ٢ = <b>−٢</b></span></span></div>
+        <div class="item"><span class="sub">ج</span>د(س) = [[fr:٦ + ٥س|١٠س − ٧]]<span class="tap"><span class="a">الدرجتان متساويتان ⟸ [[fr:٥|١٠]] = <b>[[fr:١|٢]]</b></span></span></div>
+        <div class="item"><span class="sub">د</span>د(س) = [[fr:٦س<sup>٢</sup>|٥ − ٢س<sup>٢</sup>]]<span class="tap"><span class="a">[[fr:٦|−٢]] = <b>−٣</b></span></span></div>
+        <div class="item"><span class="sub">هـ</span>د(س) = [[fr:٩١س<sup>٢</sup> − ٤٣س|١ − ١٣س<sup>٢</sup>]]<span class="tap"><span class="a">[[fr:٩١|−١٣]] = <b>−٧</b></span></span></div>
+        <div class="item"><span class="sub">و</span>د(س) = [[fr:٢٠س<sup>٤</sup> − ٩س<sup>٣</sup> + ٤س|٥ − س<sup>٣</sup> + ٨س<sup>٤</sup>]]<span class="tap"><span class="a">[[fr:٢٠|٨]] = <b>[[fr:٥|٢]]</b></span></span></div>
+        <div class="item"><span class="sub">ز</span>د(س) = [[fr:٩س<sup>٢</sup>|٢ − س]]<span class="tap"><span class="a">درجة البسط &gt; درجة المقام ⟸ <b>غير موجودة</b><br><span class="note">(عند س ← ∞ تؤول إلى −∞ ، وعند س ← −∞ تؤول إلى +∞)</span></span></span></div>
+        <div class="item"><span class="sub">ح</span>د(س) = [[fr:٢ − س|٩س<sup>٢</sup>]]<span class="tap"><span class="a">درجة البسط &lt; درجة المقام ⟸ <b>٠</b></span></span></div>
+        <div class="item"><span class="sub">ط</span>د(س) = [[fr:٤ + ٣س|٢س<sup>٣</sup>]] − ٥<span class="tap"><span class="a">٠ − ٥ = <b>−٥</b></span></span></div>
+        <div class="item"><span class="sub">ي</span>د(س) = [[fr:(١ − س)(س + ١)|٢س<sup>٢</sup>]]<span class="tap"><span class="a">= [[fr:١ − س<sup>٢</sup>|٢س<sup>٢</sup>]] ⟸ [[fr:−١|٢]] = <b>−[[fr:١|٢]]</b></span></span></div>
+      </div>
+    </div>
+    <div class="ex">
+      <div class="item"><span class="exn">٢</span> لتكن د(س) = [[fr:٥|س − ١]] − [[fr:٣س|س + ١]] :</div>
+      <div class="item"><span class="sub">أ</span>اكتب العبارة في صورة كسر.</div>
+      <div class="steps">
+        <div class="step">المقام المشترك: (س − ١)(س + ١) = س<sup>٢</sup> − ١</div>
+        <div class="step">د(س) = [[fr:٥(س + ١) − ٣س(س − ١)|س<sup>٢</sup> − ١]] = [[fr:٥س + ٥ − ٣س<sup>٢</sup> + ٣س|س<sup>٢</sup> − ١]]</div>
+        <div class="step"><span class="big">د(س) = [[fr:−٣س<sup>٢</sup> + ٨س + ٥|س<sup>٢</sup> − ١]]</span></div>
+      </div>
+      <div class="item"><span class="sub">ب</span>أوجد نهاية الدالة د(س) عندما (س ← −∞).</div>
+      <div class="steps"><div class="step">الدرجتان متساويتان (٢) ⟸ النهاية = [[fr:−٣|١]] = <b>−٣</b></div></div>
+    </div>
+    <div class="ex">
+      <div class="item"><span class="exn">٣</span> إذا علمت أن [[lim:س ← ∞]] [[fr:٦ + ٢س − (ب س − ٣)<sup>٢</sup>|٩ − ٢س<sup>٢</sup>]] = ١٨ ، فأوجد القيم الممكنة لـ ب.</div>
+      <div class="steps">
+        <div class="step">(ب س − ٣)<sup>٢</sup> = ب<sup>٢</sup>س<sup>٢</sup> − ٦ب س + ٩</div>
+        <div class="step">البسط = −ب<sup>٢</sup>س<sup>٢</sup> + (٢ + ٦ب)س − ٣ ⟸ من الدرجة الثانية مثل المقام</div>
+        <div class="step">النهاية = [[fr:−ب<sup>٢</sup>|−٢]] = [[fr:ب<sup>٢</sup>|٢]] = ١٨ ⟸ ب<sup>٢</sup> = ٣٦</div>
+        <div class="step"><span class="big">ب = ٦ أو ب = −٦</span></div>
+      </div>
+    </div>
+    <div class="ex">
+      <div class="item"><span class="exn">٤</span> إذا علمت أن [[lim:س ← ∞]] [[fr:٣س<sup>٥</sup> − ٧س<sup>٣</sup>|١٣ − (ك س<sup>٥</sup> ÷ ٣)]] = ٦ ، فأوجد قيمة ك.</div>
+      <div class="steps">
+        <div class="step">أعلى قوة في البسط والمقام هي س<sup>٥</sup> ⟸ النهاية = [[fr:٣|−ك ÷ ٣]] = −[[fr:٩|ك]]</div>
+        <div class="step">−[[fr:٩|ك]] = ٦ ⟸ ك = −[[fr:٩|٦]]</div>
+        <div class="step"><span class="big">ك = −[[fr:٣|٢]] = −١٫٥</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== IDEA 6b ===== -->
+  <section class="sec" id="i6b">
+    <span class="tag">الفكرة ٦ (تكملة) — ٣-٢</span>
+    <h3>متى تختلف النهاية عند +∞ عنها عند −∞ ؟</h3>
+    <div class="q">هل تكون نهاية الدالة عند +∞ هي نفسها دائمًا نهايتها عند −∞ ؟</div>
+    <div class="rule">
+      • <b>الدالة النسبية الصرفة</b> (كثيرة حدود ÷ كثيرة حدود): إذا كانت النهاية عددًا حقيقيًّا فإنها <b>تتساوى دائمًا</b> عند +∞ و −∞.<br>
+      • <b>دالة فيها جذر تربيعي:</b> √(س<sup>٢</sup>) = ∣س∣ ، فعند +∞ نعوّض ∣س∣ = س ، وعند −∞ نعوّض ∣س∣ = −س.<br>
+      • <b>دالة فيها قيمة مطلقة:</b> ∣س∣ = س إذا كانت س &gt; ٠ ، و ∣س∣ = −س إذا كانت س &lt; ٠.<br>
+      • <b>درجة البسط أكبر من درجة المقام بفرق فردي:</b> النهايتان لانهائيتان وتختلفان في الإشارة.
+    </div>
+
+    <div class="lbl">مثال ١ (جذر تربيعي، نهايتان متعاكستان في الإشارة): ق(س) = [[fr:٣س − ١|√(٤س<sup>٢</sup> + ٥)]] ، أوجد [[lim:س ← +∞]] ق(س) ، [[lim:س ← −∞]] ق(س)</div>
+    <div class="pg" data-cfg="inf1"></div>
+    <div class="teach"></div>
+    <div class="steps">
+      <div class="step">عندما تكون ∣س∣ كبيرة جدًّا: √(٤س<sup>٢</sup> + ٥) ≈ √(٤س<sup>٢</sup>) = ٢∣س∣</div>
+      <div class="step">س ← +∞ : ∣س∣ = س ⟸ ق(س) ≈ [[fr:٣س|٢س]] ⟸ [[lim:س ← +∞]] ق(س) = [[fr:٣|√٤]] = <span class="G">[[fr:٣|٢]]</span></div>
+      <div class="step">س ← −∞ : ∣س∣ = −س ⟸ ق(س) ≈ [[fr:٣س|−٢س]] ⟸ [[lim:س ← −∞]] ق(س) = [[fr:٣|−√٤]] = <span class="G">−[[fr:٣|٢]]</span></div>
+      <div class="step">النهايتان متعاكستان في الإشارة ⟸ للمنحنى خطّا تقارب أفقيان: ص = ١٫٥ و ص = −١٫٥</div>
+    </div>
+
+    <div class="lbl">مثال ٢ (جذر تربيعي، نهايتان مختلفتان في القيمة والإشارة): هـ(س) = [[fr:√(٩س<sup>٢</sup> + ٢) + س|٢س − ٣]]</div>
+    <div class="pg" data-cfg="inf2"></div>
+    <div class="teach"></div>
+    <div class="steps">
+      <div class="step">√(٩س<sup>٢</sup> + ٢) ≈ ٣∣س∣ عندما تكون ∣س∣ كبيرة جدًّا</div>
+      <div class="step">س ← +∞ : هـ(س) ≈ [[fr:٣س + س|٢س]] = [[fr:٣ + ١|٢]] = [[fr:٤|٢]] = <span class="G">٢</span></div>
+      <div class="step">س ← −∞ : هـ(س) ≈ [[fr:−٣س + س|٢س]] = [[fr:−٣ + ١|٢]] = [[fr:−٢|٢]] = <span class="G">−١</span></div>
+      <div class="step">خطّا تقارب أفقيان: ص = ٢ و ص = −١ ، وخط تقارب رأسي: س = ١٫٥</div>
+    </div>
+
+    <div class="lbl">مثال ٣ (قيمة مطلقة): ل(س) = [[fr:٥س + ∣س∣|٢س + ١]]</div>
+    <div class="pg" data-cfg="inf3"></div>
+    <div class="teach"></div>
+    <div class="steps">
+      <div class="step">تعريف ∣س∣ يتغيّر حسب الإشارة ⟸ نحسب كل جهة وحدها</div>
+      <div class="step">س ← +∞ : ∣س∣ = س ⟸ ل(س) = [[fr:٥س + س|٢س + ١]] = [[fr:٦س|٢س + ١]] ⟸ النهاية = [[fr:٦|٢]] = <span class="G">٣</span></div>
+      <div class="step">س ← −∞ : ∣س∣ = −س ⟸ ل(س) = [[fr:٥س − س|٢س + ١]] = [[fr:٤س|٢س + ١]] ⟸ النهاية = [[fr:٤|٢]] = <span class="G">٢</span></div>
+      <div class="step">خطّا تقارب أفقيان: ص = ٣ و ص = ٢</div>
+    </div>
+
+    <div class="lbl">مثال ٤ (درجة البسط أكبر بفرق فردي): م(س) = [[fr:س<sup>٢</sup> + ١|س]]</div>
+    <div class="pg" data-cfg="inf4"></div>
+    <div class="teach"></div>
+    <div class="steps">
+      <div class="step">درجة البسط ٢ ودرجة المقام ١ ⟸ الفرق = ١ (عدد فردي)</div>
+      <div class="step">م(س) = س + [[fr:١|س]] ⟸ عندما تكون ∣س∣ كبيرة جدًّا تتصرّف الدالة مثل س</div>
+      <div class="step">[[lim:س ← +∞]] م(س) = <span class="G">+∞</span> &nbsp; ، &nbsp; [[lim:س ← −∞]] م(س) = <span class="G">−∞</span> ⟸ النهاية غير موجودة، والنهايتان مختلفتان في الإشارة</div>
+      <div class="step"><span class="note">مقارنة:</span> إذا كان الفرق زوجيًّا، مثل [[fr:س<sup>٣</sup> + ١|س]] ≈ س<sup>٢</sup> ، فالنهايتان كلتاهما +∞</div>
+    </div>
+
+    <div class="lbl">تدرّب</div>
+    <div class="quiz" data-ans="1"><div class="qq">[[lim:س ← −∞]] [[fr:٢س + ٥|√(س<sup>٢</sup> + ١)]] = ؟</div><div class="ops"><button>٢</button><button>−٢</button><button>٠</button><button>٥</button></div><div class="fb"></div></div>
+    <div class="quiz" data-ans="1"><div class="qq">[[lim:س ← +∞]] [[fr:٣س − ∣س∣|س + ٤]] = ؟</div><div class="ops"><button>٤</button><button>٢</button><button>٣</button><button>١</button></div><div class="fb"></div></div>
+    <div class="quiz" data-ans="0"><div class="qq">[[lim:س ← −∞]] [[fr:٣س − ∣س∣|س + ٤]] = ؟</div><div class="ops"><button>٤</button><button>٢</button><button>−٢</button><button>−٤</button></div><div class="fb"></div></div>
+    <div class="quiz" data-ans="2"><div class="qq">أي دالة نهايتها عند +∞ تختلف عن نهايتها عند −∞ ؟</div><div class="ops"><button>[[fr:٤س<sup>٢</sup> + ١|٢س<sup>٢</sup> − ٣]]</button><button>[[fr:٥س − ٢|س + ٧]]</button><button>[[fr:٦س|√(٤س<sup>٢</sup> + ١)]]</button></div><div class="fb"></div></div>
+  </section>
+
+  <!-- ===== IDEA 7 ===== -->
+  <section class="sec" id="i7">
+    <span class="tag">الفكرة ٧ — ٣-٣</span>
+    <h3>خواص النهايات</h3>
+    <div class="q">إذا عرفنا نهاية كل دالة وحدها، فكيف نجد نهاية مجموعهما أو حاصل ضربهما أو قسمتهما؟</div>
+    <div class="rule">إذا كانت [[lim:س ← أ]] د(س) = ل ، [[lim:س ← أ]] هـ(س) = م (موجودتين) فإن:</div>
+    <table class="nt">
+      <tr><th>الخاصية</th><th>الصيغة</th></tr>
+      <tr><td>المجموع والفرق</td><td class="math">[[lim:س ← أ]] (د(س) ± هـ(س)) = ل ± م</td></tr>
+      <tr><td>الضرب في ثابت</td><td class="math">[[lim:س ← أ]] ك × د(س) = ك × ل</td></tr>
+      <tr><td>الضرب</td><td class="math">[[lim:س ← أ]] (د(س) × هـ(س)) = ل × م</td></tr>
+      <tr><td>القسمة</td><td class="math">[[lim:س ← أ]] [[fr:د(س)|هـ(س)]] = [[fr:ل|م]] ، م ≠ ٠</td></tr>
+      <tr><td>القوة والجذر</td><td class="math">[[lim:س ← أ]] (د(س))<sup>ن</sup> = ل<sup>ن</sup> <span class="note">(والجذور حيث تكون معرّفة)</span></td></tr>
+    </table>
+    <div class="lbl">مثال: إذا كانت [[lim:س ← ٢]] د(س) = ٣ ، [[lim:س ← ٢]] هـ(س) = −٤ ، فأوجد: (أ) [[lim:س ← ٢]] (٢د(س) − هـ(س)) &nbsp; (ب) [[lim:س ← ٢]] [[fr:(د(س))<sup>٢</sup>|هـ(س)]]</div>
+    <div class="teach"></div>
+    <div class="steps">
+      <div class="step">(أ) = ٢ × ٣ − (−٤) = ٦ + ٤ = <b>١٠</b> <span class="note">(الضرب في ثابت + الفرق)</span></div>
+      <div class="step">(ب) = [[fr:٣<sup>٢</sup>|−٤]] = <b>−[[fr:٩|٤]]</b> <span class="note">(القوة + القسمة، والمقام ≠ ٠)</span></div>
+      <div class="step"><span class="note">تنبيه:</span> إذا كانت إحدى النهايتين غير موجودة فلا نستطيع تطبيق الخواص مباشرة.</div>
+    </div>
+    <div class="lbl">تدرّب</div>
+    <div class="quiz" data-ans="0"><div class="qq">إذا كانت [[lim:س ← أ]] د(س) = ٥ ، [[lim:س ← أ]] هـ(س) = ٢ فإن [[lim:س ← أ]] ( [[fr:د(س)|هـ(س)]] + (هـ(س))<sup>٢</sup> ) = ؟</div><div class="ops"><button>٦٫٥</button><button>٩</button><button>٤٫٥</button><button>٧</button></div><div class="fb"></div></div>
+  </section>
+
+  <!-- ===== EXERCISES 3-3 ===== -->
+  <section class="sec" id="t3">
+    <span class="tag">تمارين ٣-٣</span> <span class="note">(كتاب النشاط ص ٧١ – ٧٣)</span>
+    <div class="ex">
+      <div class="item"><span class="exn">١</span> استخدم خواص النهايات لتقدّر كلًّا ممّا يأتي علمًا بأن [[lim:س ← −١]] د(س) = −٢ ، [[lim:س ← −١]] هـ(س) = ٦ :</div>
+      <div class="two">
+        <div class="item"><span class="sub">أ</span>[[lim:س ← −١]] [[fr:هـ(س)|د(س)]]<span class="tap"><span class="a">[[fr:٦|−٢]] = <b>−٣</b></span></span></div>
+        <div class="item"><span class="sub">ب</span>[[lim:س ← −١]] (هـ(س) − د(س))<span class="tap"><span class="a">٦ − (−٢) = <b>٨</b></span></span></div>
+        <div class="item"><span class="sub">ج</span>[[lim:س ← −١]] (٢٤هـ(س))<sup>½</sup><span class="tap"><span class="a">(٢٤ × ٦)<sup>½</sup> = (١٤٤)<sup>½</sup> = <b>١٢</b></span></span></div>
+        <div class="item"><span class="sub">د</span>[[lim:س ← −١]] ([[fr:١|٢]] هـ(س) × د(س))<sup>٣</sup><span class="tap"><span class="a">([[fr:١|٢]] × ٦ × (−٢))<sup>٣</sup> = (−٦)<sup>٣</sup> = <b>−٢١٦</b></span></span></div>
+      </div>
+    </div>
+    <div class="ex">
+      <div class="item"><span class="exn">٢</span> يبيّن الرسم البياني جزءًا من منحنى الدالتين ع(س)، ك(س). استخدم الرسم لتقدّر قيمة كل ممّا يأتي إن أمكن:</div>
+      <div class="pg" data-cfg="c6"></div>
+      <div class="two">
+        <div class="item"><span class="sub">أ</span>[[lim:س ← ٦]] (ع(س) − ك(س))<span class="tap"><span class="a">من الرسم: ع ← ٣ تقريبًا ، ك ← ٤ ⟸ ≈ ٣ − ٤ = <b>−١</b></span></span></div>
+        <div class="item"><span class="sub">ب</span>[[lim:س ← ٥]] (ع(س) + ك(س))<span class="tap"><span class="a">ع ← ١ ، ك ← ٣٫٥ ⟸ <b>٤٫٥</b></span></span></div>
+        <div class="item"><span class="sub">ج</span>[[lim:س ← ٤]] (ع(س) × ك(س))<span class="tap"><span class="a">ع ← ٢ ، ولكن ك من اليسار ← ٥ ومن اليمين ← ٣<br>من اليسار: ٢ × ٥ = ١٠ ، من اليمين: ٢ × ٣ = ٦ ⟸ <b>غير موجودة</b> (لا يمكن)</span></span></div>
+        <div class="item"><span class="sub">د</span>[[lim:س ← ١]] [[fr:ع(س)|ك(س)]]<span class="tap"><span class="a">ع ← ٤ (رغم الفجوة) ، ك ← ٢ ⟸ [[fr:٤|٢]] = <b>٢</b></span></span></div>
+        <div class="item"><span class="sub">هـ</span>[[lim:س ← ٢]] ((ع(س))<sup>٢</sup> × (ك(س))<sup>٤</sup>)<sup>½</sup><span class="tap"><span class="a">ع ← ٣ ، ك ← ٣ ⟸ (٣<sup>٢</sup> × ٣<sup>٤</sup>)<sup>½</sup> = (٧٢٩)<sup>½</sup> = <b>٢٧</b></span></span></div>
+      </div>
+    </div>
+    <div class="ex">
+      <div class="item"><span class="exn">٣</span> إذا كانت [[lim:س ← ٢]] د(س) = ٨ ، [[lim:س ← ٢]] [[fr:٢هـ(س)|٣د(س)]] = ١٠ ، وكانت [[lim:س ← ٢]] هـ(س) موجودة، فقدّر قيمة [[lim:س ← ٢]] [[fr:١٠د(س)|هـ(س)]].</div>
+      <div class="steps">
+        <div class="step">[[fr:٢ × نهـا هـ(س)|٣ × ٨]] = ١٠ ⟸ ٢ × نهـا هـ(س) = ٢٤٠ ⟸ نهـا هـ(س) = ١٢٠</div>
+        <div class="step">[[lim:س ← ٢]] [[fr:١٠د(س)|هـ(س)]] = [[fr:١٠ × ٨|١٢٠]] = [[fr:٨٠|١٢٠]] = <span class="big">[[fr:٢|٣]]</span></div>
+      </div>
+    </div>
+    <div class="ex">
+      <div class="item"><span class="exn">٤</span> إذا علمت أن د(س)، هـ(س) دالتان خطيتان حيث [[lim:س ← ٢]] د(س) = ٤ ، [[lim:س ← ٨]] د(س) = ٢٢ ، [[lim:س ← ١]] هـ(س) = ١ ، [[lim:س ← ٨]] [[fr:د(س)|هـ(س)]] = −[[fr:١١|١٧]] ، فأوجد قيمة [[lim:س ← −٣]] (د(س) × هـ(س)).</div>
+      <div class="steps">
+        <div class="step">الدالة الخطية نهايتها = قيمتها ⟸ د(٢) = ٤ ، د(٨) = ٢٢ ⟸ الميل = [[fr:٢٢ − ٤|٨ − ٢]] = ٣ ⟸ د(س) = ٣س − ٢</div>
+        <div class="step">[[fr:٢٢|هـ(٨)]] = −[[fr:١١|١٧]] ⟸ هـ(٨) = −٣٤</div>
+        <div class="step">هـ(١) = ١ ، هـ(٨) = −٣٤ ⟸ الميل = [[fr:−٣٤ − ١|٨ − ١]] = −٥ ⟸ هـ(س) = −٥س + ٦</div>
+        <div class="step">د(−٣) = −١١ ، هـ(−٣) = ٢١ ⟸ <span class="big">[[lim:س ← −٣]] (د(س) × هـ(س)) = −٢٣١</span></div>
+      </div>
+    </div>
+    <div class="ex">
+      <div class="item"><span class="exn">٥</span> يبيّن الرسم جزأين من منحنى الدالة د(س) = [[fr:٢٥ − أ س|٧ − ب س]] ، أوجد:</div>
+      <div class="pg" data-cfg="c7"></div>
+      <div class="item"><span class="sub">أ</span>قيمتي أ ، ب.</div>
+      <div class="steps">
+        <div class="step">خط التقارب الرأسي س = ٣٫٥ ⟸ المقام = ٠ عنده: ٧ − ب(٣٫٥) = ٠ ⟸ <b>ب = ٢</b></div>
+        <div class="step">خط التقارب الأفقي ص = ٤ ⟸ [[lim:س ← ±∞]] د(س) = [[fr:−أ|−ب]] = [[fr:أ|ب]] = ٤ ⟸ <b>أ = ٨</b></div>
+        <div class="step">تحقق: د(٠) = [[fr:٢٥|٧]] ≈ ٣٫٥٧ ✓ (المقطع الصادي في الرسم)</div>
+      </div>
+      <div class="item"><span class="sub">ب</span>قيمة [[lim:س ← −١]] ([[fr:٣|٢]] د(س))<sup>٢</sup></div>
+      <div class="steps">
+        <div class="step">[[lim:س ← −١]] د(س) = [[fr:٢٥ + ٨|٧ + ٢]] = [[fr:٣٣|٩]] = [[fr:١١|٣]]</div>
+        <div class="step">([[fr:٣|٢]] × [[fr:١١|٣]])<sup>٢</sup> = ([[fr:١١|٢]])<sup>٢</sup> = <span class="big">[[fr:١٢١|٤]] = ٣٠٫٢٥</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== IDEA 8 ===== -->
+  <section class="sec" id="i8">
+    <span class="tag">الفكرة ٨ — ٣-٤</span>
+    <h3>الاتصال (Continuity)</h3>
+    <div class="q">متى نقول إن منحنى الدالة «متصل» عند نقطة؟ هل يكفي أن تكون الدالة معرّفة عندها؟</div>
+    <div class="rule"><b>تعريف:</b> تكون الدالة د(س) متصلة عند س = أ إذا تحققت الشروط الثلاثة:<br>
+      ١) د(أ) معرّفة &nbsp; ٢) [[lim:س ← أ]] د(س) موجودة &nbsp; ٣) [[lim:س ← أ]] د(س) = د(أ)</div>
+    <div class="lbl">مثال: استخدم الرسم لتحدد هل الدالة متصلة عند س = ١ ، ٢ ، ٤ ، ٥</div>
+    <div class="pg" data-cfg="k1"></div>
+    <div class="teach"></div>
+    <div class="steps">
+      <div class="step">س = ١ : د(١) <b>غير معرّفة</b> (فجوة) ⟸ الشرط ١ لم يتحقق ⟸ غير متصلة</div>
+      <div class="step">س = ٢ : د(٢) = ٤ ، لكن النهاية من اليسار = ٢ ومن اليمين = ٤ ⟸ النهاية غير موجودة (قفزة) ⟸ غير متصلة</div>
+      <div class="step">س = ٤ : د(٤) = ١ ، والنهاية = ٣ موجودة ، لكن ٣ ≠ ١ ⟸ الشرط ٣ لم يتحقق ⟸ غير متصلة</div>
+      <div class="step">س = ٥ : د(٥) = ٢٫٥ = النهاية ⟸ الشروط الثلاثة متحققة ⟸ <span class="G">متصلة</span></div>
+      <div class="step"><div class="rule" style="margin:0"><b>الاتصال على فترة:</b> الدالة متصلة على الفترة [أ ، ب] إذا كانت متصلة عند كل نقطة فيها.<br>• كثيرة الحدود متصلة عند كل الأعداد الحقيقية.<br>• الدالة النسبية متصلة عند كل عدد ما عدا الأعداد التي تجعل المقام صفرًا.</div></div>
+    </div>
+    <div class="lbl">تدرّب</div>
+    <div class="quiz" data-ans="0"><div class="qq">هل الدالة هـ(س) = [[fr:٥|س − ٤]] متصلة على الفترة ٠ ≤ س ≤ ٣ ؟</div><div class="ops"><button>نعم، لأن ٤ ليست في الفترة</button><button>لا، لأن المقام يساوي صفرًا عند ٤</button></div><div class="fb"></div></div>
+    <div class="quiz" data-ans="1"><div class="qq">الدالة التي منحناها فيه «فجوة» عند س = ٣ تكون عند س = ٣:</div><div class="ops"><button>متصلة</button><button>غير متصلة</button></div><div class="fb"></div></div>
+  </section>
+
+  <!-- ===== EXERCISES 3-4 ===== -->
+  <section class="sec" id="t4">
+    <span class="tag">تمارين ٣-٤</span> <span class="note">(كتاب النشاط ص ٧٤ – ٧٩)</span>
+    <div class="ex">
+      <div class="item"><span class="exn">١</span> اذكر ما إذا كانت كل دالة من الدوال الآتية متصلة أو غير متصلة، مع ذكر السبب: <span class="note">(١) عند س = جـ &nbsp; (٢) على الفترة أ ≤ س ≤ ب</span></div>
+      <div class="item"><span class="sub">أ</span>د(س)</div><div class="pg" data-cfg="q1a"></div>
+      <div class="two"><div class="item">(١) عند س = جـ<span class="tap"><span class="a"><b>غير متصلة</b>؛ لأن د(جـ) غير معرّفة (فجوة).</span></span></div>
+      <div class="item">(٢) على أ ≤ س ≤ ب<span class="tap"><span class="a"><b>متصلة</b>؛ لأن جـ ليست في الفترة، والمنحنى بلا انقطاع بين أ و ب.</span></span></div></div>
+      <div class="item"><span class="sub">ب</span>هـ(س)</div><div class="pg" data-cfg="q1b"></div>
+      <div class="two"><div class="item">(١) عند س = جـ<span class="tap"><span class="a"><b>غير متصلة</b>؛ هـ(جـ) معرّفة لكن النهاية من اليسار ≠ النهاية من اليمين (قفزة) ⟸ النهاية غير موجودة.</span></span></div>
+      <div class="item">(٢) على أ ≤ س ≤ ب<span class="tap"><span class="a"><b>غير متصلة</b>؛ لأن جـ تقع داخل الفترة والدالة غير متصلة عندها.</span></span></div></div>
+      <div class="item"><span class="sub">ج</span>ع(س)</div><div class="pg" data-cfg="q1c"></div>
+      <div class="two"><div class="item">(١) عند س = جـ<span class="tap"><span class="a"><b>متصلة</b>؛ ع(جـ) معرّفة، والنهاية موجودة وتساوي ع(جـ) (المنحنى بلا انقطاع عند جـ).</span></span></div>
+      <div class="item">(٢) على أ ≤ س ≤ ب<span class="tap"><span class="a"><b>متصلة</b>؛ خط التقارب الرأسي يقع قبل أ (خارج الفترة)، والمنحنى بلا انقطاع بين أ و ب.</span></span></div></div>
+      <div class="item"><span class="sub">د</span>ف(س)</div><div class="pg" data-cfg="q1d"></div>
+      <div class="two"><div class="item">(١) عند س = جـ<span class="tap"><span class="a"><b>غير متصلة</b>؛ ف(جـ) معرّفة والنهاية موجودة، لكن النهاية ≠ ف(جـ) (النقطة المظللة ليست على المنحنى).</span></span></div>
+      <div class="item">(٢) على أ ≤ س ≤ ب<span class="tap"><span class="a"><b>غير متصلة</b>؛ لأن جـ تقع داخل الفترة.</span></span></div></div>
+      <div class="item"><span class="sub">هـ</span>ك(س)</div><div class="pg" data-cfg="q1e"></div>
+      <div class="two"><div class="item">(١) عند س = جـ<span class="tap"><span class="a"><b>غير متصلة</b>؛ لأن ك(جـ) غير معرّفة (فجوة)، مع أن النهاية موجودة.</span></span></div>
+      <div class="item">(٢) على أ ≤ س ≤ ب<span class="tap"><span class="a"><b>غير متصلة</b>؛ لأن جـ تقع داخل الفترة.</span></span></div></div>
+      <div class="item"><span class="sub">و</span>م(س)</div><div class="pg" data-cfg="q1f"></div>
+      <div class="two"><div class="item">(١) عند س = جـ<span class="tap"><span class="a"><b>غير متصلة</b>؛ م(جـ) معرّفة (نقطة منفردة)، لكن الدالة غير معرّفة حول جـ من الجهتين ⟸ النهاية غير موجودة.</span></span></div>
+      <div class="item">(٢) على أ ≤ س ≤ ب<span class="tap"><span class="a"><b>متصلة</b>؛ الفترة تقع على الجزء المستقيم قبل جـ ولا يوجد فيها انقطاع.</span></span></div></div>
+    </div>
+    <div class="ex">
+      <div class="item"><span class="exn">٢</span> لتكن هـ(س) = [[fr:٦|س − ٢]] :</div>
+      <div class="pg" data-cfg="e2"></div>
+      <div class="item"><span class="sub">أ</span>اشرح السبب في أن الدالة هـ(س) غير متصلة على الفترة ٠ ≤ س ≤ ٨<span class="tap"><span class="a">لأن المقام = ٠ عند س = ٢ ، و ٢ تقع داخل الفترة ⟸ هـ(٢) غير معرّفة (خط تقارب رأسي س = ٢) ⟸ الدالة غير متصلة عند ٢ ، إذن غير متصلة على الفترة.</span></span></div>
+      <div class="item"><span class="sub">ب</span>اكتب أي فترة مغلقة تكون الدالة هـ(س) متصلة عندها.<span class="tap"><span class="a">أي فترة مغلقة لا تحتوي العدد ٢ ، مثل: <b>٣ ≤ س ≤ ٨</b> أو −٥ ≤ س ≤ ١</span></span></div>
+    </div>
+    <div class="ex">
+      <div class="item"><span class="exn">٣</span> بيّن أن الدالة هـ(س) = [[fr:١٢|٤ − ٣س]] متصلة عند س = ٠</div>
+      <div class="steps">
+        <div class="step">١) هـ(٠) = [[fr:١٢|٤ − ٠]] = ٣ ⟸ معرّفة</div>
+        <div class="step">٢) [[lim:س ← ٠]] هـ(س) = [[fr:١٢|٤ − ٣(٠)]] = ٣ ⟸ موجودة (المقام ≠ ٠)</div>
+        <div class="step">٣) النهاية = هـ(٠) = ٣ ⟸ الدالة <b>متصلة</b> عند س = ٠</div>
+      </div>
+    </div>
+    <div class="ex">
+      <div class="item"><span class="exn">٤</span> حصل أحمد على التمثيل البياني للدالة د(س)، ورسم عليه أربعة مستقيمات اعتبرها خطوط تقارب كما في الرسم. إذا افترضنا أن التمثيل البياني صحيح، فاكتب معادلة:</div>
+      <div class="pg" data-cfg="e4"></div>
+      <div class="item"><span class="sub">أ</span>الخطوط المستقيمة التي رسمها أحمد مفترضًا بشكل خاطئ أنها خطوط تقارب.<span class="tap"><span class="a"><b>س = −٨ ، س = ٣</b> — المنحنى يقطعهما والدالة معرّفة ومتصلة عندهما، فهما ليسا خطّي تقارب.</span></span></div>
+      <div class="item"><span class="sub">ب</span>اكتب معادلتَي خطّي التقارب اللذين رسمهما أحمد بشكل صحيح، واشرح بإيجاز المعلومات التي يعطيها كل منهما عن قيم الدالة واتصالها.<span class="tap"><span class="a"><b>س = −٣</b> (رأسي): الدالة غير معرّفة عند −٣ وقيمها تتناقص بلا حدود (−∞) من الجهتين ⟸ غير متصلة عند س = −٣<br><b>ص = ٢</b> (أفقي): عندما س ← ±∞ تقترب قيم الدالة من ٢ ، أي [[lim:س ← ±∞]] د(س) = ٢ (ولا يؤثر في الاتصال)</span></span></div>
+    </div>
+    <div class="ex">
+      <div class="item"><span class="exn">٥</span> الدالة هـ(س) = [[fr:س − ٦|٥س + ١١]] متصلة على الفترتين −∞ &lt; س ≤ أ ، ب ≤ س &lt; ∞ :</div>
+      <div class="steps"><div class="step">المقام = ٠ ⟸ ٥س + ١١ = ٠ ⟸ س = −[[fr:١١|٥]] = −٢٫٢ (نقطة عدم الاتصال)</div></div>
+      <div class="two">
+        <div class="item"><span class="sub">أ</span>(١) أكبر قيمة ممكنة للعدد الصحيح أ<span class="tap"><span class="a">أ &lt; −٢٫٢ ⟸ <b>أ = −٣</b></span></span></div>
+        <div class="item">(٢) أصغر قيمة ممكنة للعدد الصحيح ب<span class="tap"><span class="a">ب &gt; −٢٫٢ ⟸ <b>ب = −٢</b></span></span></div>
+      </div>
+      <div class="item"><span class="sub">ب</span>أوجد قيمة جـ إذا علمت أن د(س) = [[fr:١|هـ(س)]] غير متصلة عند س = جـ.</div>
+      <div class="steps">
+        <div class="step">د(س) = [[fr:٥س + ١١|س − ٦]] ⟸ مقامها صفر عندما هـ(س) = ٠ أي س − ٦ = ٠</div>
+        <div class="step"><span class="big">جـ = ٦</span> <span class="note">(وكذلك د غير معرّفة عند −٢٫٢ لأن هـ نفسها غير معرّفة هناك)</span></div>
+      </div>
+    </div>
+    <div class="ex">
+      <div class="item"><span class="exn">٦</span> <span class="sub">أ</span>أكمل الجدولين الآتيين اللذين يبيّنان قيم الدالة هـ(س) = ٤ − [[fr:٢|٣ − س]] عندما تقترب س من ٣:</div>
+      <div class="exp" data-cfg="e6"></div>
+      <div class="steps">
+        <div class="step">مثال: هـ(٣٫٠٠١) = ٤ − [[fr:٢|−٠٫٠٠١]] = ٤ + ٢٠٠٠ = ٢٠٠٤</div>
+        <div class="step">من اليمين: ٢٤ ، ٢٠٤ ، <b>٢٠٠٤ ، ٢٠٠٠٤</b> &nbsp;|&nbsp; من اليسار: −١٦ ، −١٩٦ ، <b>−١٩٩٦ ، −١٩٩٩٦</b></div>
+      </div>
+      <div class="item"><span class="sub">ب</span>علامَ تدل القيم الموجودة في الجدول حول اتصال الدالة؟<span class="tap"><span class="a">القيم تكبر بلا حدود من اليمين وتصغر بلا حدود من اليسار ⟸ لا توجد نهاية عند ٣ ، والدالة غير معرّفة عند ٣ ⟸ <b>غير متصلة عند س = ٣</b> (خط تقارب رأسي س = ٣)</span></span></div>
+      <div class="item"><span class="sub">ج</span>إذا علمت أن [[lim:س ← ∞]] هـ(س) = ف، فأوجد [[lim:س ← ف]] هـ(س).</div>
+      <div class="steps">
+        <div class="step">عندما س ← ∞ : [[fr:٢|٣ − س]] ← ٠ ⟸ ف = ٤</div>
+        <div class="step">[[lim:س ← ٤]] هـ(س) = ٤ − [[fr:٢|٣ − ٤]] = ٤ + ٢ = <span class="big">٦</span></div>
+      </div>
+    </div>
+    <div class="ex">
+      <div class="item"><span class="exn">٧</span> يبيّن الرسم أجزاء من منحنى الدالة ك(س):</div>
+      <div class="pg" data-cfg="e7"></div>
+      <div class="item"><span class="sub">أ</span>اكتب عدد النقاط التي تكون الدالة عندها غير متصلة على الفترتين:</div>
+      <div class="two">
+        <div class="item">(١) ٦ ≤ س ≤ ١٢<span class="tap"><span class="a">س = ٦ ، ٨ ، ١٠ ، ١٢ ⟸ <b>٤ نقاط</b></span></span></div>
+        <div class="item">(٢) −٤ ≤ س ≤ ٢<span class="tap"><span class="a">س = −٤ ، −٢ ، ٠ ، ٢ ⟸ <b>٤ نقاط</b></span></span></div>
+      </div>
+      <div class="item"><span class="sub">ب</span>حدّد ما إذا كانت الدالة ك(س) متصلة أو غير متصلة في كل فترة من الفترات الآتية:</div>
+      <div class="two">
+        <div class="item">(١) ١ ≤ س ≤ ١٫٩٩<span class="tap"><span class="a"><b>متصلة</b> (لا يوجد خط تقارب داخلها)</span></span></div>
+        <div class="item">(٢) −١٫٥ ≤ س ≤ −٠٫٥<span class="tap"><span class="a"><b>متصلة</b></span></span></div>
+        <div class="item">(٣) ٦٫٠١ ≤ س ≤ ٩٫٩٩<span class="tap"><span class="a"><b>غير متصلة</b> (تحتوي س = ٨)</span></span></div>
+        <div class="item">(٤) [[fr:π|٢]] ≤ س ≤ [[fr:٢π|٣]]<span class="tap"><span class="a">[[fr:π|٢]] ≈ ١٫٥٧ ، [[fr:٢π|٣]] ≈ ٢٫٠٩ ⟸ الفترة تحتوي س = ٢ ⟸ <b>غير متصلة</b></span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== REVIEW ===== -->
+  <section class="sec" id="rv">
+    <span class="tag" style="background:#9d1f6e">تمارين مراجعة نهاية الوحدة الثالثة</span> <span class="note">(ص ٨٠ – ٨٢)</span>
+    <div class="ex">
+      <div class="item"><span class="exn">١</span> إذا كانت هـ(س) = [[fr:٢س|(س + ٥)(س − ٨)]] ، فأوجد:</div>
+      <div class="item"><span class="sub">أ</span>قيمة س عندما تكون الدالة هـ(س) غير متصلة في كل فترة من الفترتين:</div>
+      <div class="two">
+        <div class="item">(١) ١ ≤ س ≤ ١٠<span class="tap"><span class="a">المقام صفر عند س = ٨ ⟸ <b>س = ٨</b></span></span></div>
+        <div class="item">(٢) −١٠ ≤ س ≤ −١<span class="tap"><span class="a"><b>س = −٥</b></span></span></div>
+      </div>
+      <div class="item"><span class="sub">ب</span>نهاية الدالة عند (س ← ±∞).<span class="tap"><span class="a">البسط من الدرجة الأولى والمقام س<sup>٢</sup> − ٣س − ٤٠ من الدرجة الثانية ⟸ النهاية = <b>٠</b></span></span></div>
+    </div>
+    <div class="ex">
+      <div class="item"><span class="exn">٢</span> يبيّن الرسم جزأين من منحنى الدالة د(س) التي لمنحناها خط تقارب رأسي معادلته س = −١٫٥ :</div>
+      <div class="pg" data-cfg="r2g"></div>
+      <div class="item"><span class="sub">أ</span>علامَ يدل خط التقارب الرأسي س = −١٫٥ ؟<span class="tap"><span class="a">الدالة غير معرّفة عند س = −١٫٥ (المقام صفر)، وقيمها تكبر بلا حدود من اليمين وتصغر بلا حدود من اليسار ⟸ النهاية غير موجودة والدالة غير متصلة عند −١٫٥</span></span></div>
+      <div class="item"><span class="sub">ب</span>إذا علمت أن د(س) = [[fr:٤|أ + ب س]] ، وتمر بالنقطة (−١ ، ٤) ، فأوجد قيمة كل من أ ، ب.</div>
+      <div class="steps">
+        <div class="step">خط التقارب: أ + ب(−١٫٥) = ٠ ⟸ أ = ١٫٥ب</div>
+        <div class="step">تمر بـ (−١ ، ٤): [[fr:٤|أ − ب]] = ٤ ⟸ أ − ب = ١</div>
+        <div class="step">١٫٥ب − ب = ١ ⟸ <b>ب = ٢</b> ، <b>أ = ٣</b> ⟸ د(س) = [[fr:٤|٣ + ٢س]]</div>
+      </div>
+      <div class="item"><span class="sub">ج</span>استخدم جداول القيم لتبيّن أن الدالة د(س) متصلة عند س = ١</div>
+      <div class="exp" data-cfg="r2"></div>
+      <div class="steps">
+        <div class="step">من اليسار: ٠٫٨٣٣٣ ، ٠٫٨٠٣٢ ، ٠٫٨٠٠٣ ⟸ ٠٫٨ &nbsp;|&nbsp; من اليمين: ٠٫٧٦٩٢ ، ٠٫٧٩٦٨ ، ٠٫٧٩٩٧ ⟸ ٠٫٨</div>
+        <div class="step">د(١) = [[fr:٤|٥]] = ٠٫٨ = النهاية ⟸ الدالة <b>متصلة</b> عند س = ١</div>
+      </div>
+    </div>
+    <div class="ex">
+      <div class="item"><span class="exn">٣</span> استخدم جداول القيم لتبيّن أن الدالة هـ(س) = [[fr:٨|٢ − ٣س]] متصلة عند س = −١</div>
+      <div class="exp" data-cfg="r3"></div>
+      <div class="steps">
+        <div class="step">من اليسار: ١٫٥٠٩٤ ، ١٫٥٩٠٥ ، ١٫٥٩٩٠ ⟸ ١٫٦ &nbsp;|&nbsp; من اليمين: ١٫٧٠٢١ ، ١٫٦٠٩٧ ، ١٫٦٠١٠ ⟸ ١٫٦</div>
+        <div class="step">هـ(−١) = [[fr:٨|٥]] = ١٫٦ = النهاية ⟸ الدالة <b>متصلة</b> عند س = −١</div>
+      </div>
+    </div>
+    <div class="ex">
+      <div class="item"><span class="exn">٤</span> لتكن هـ(س) = [[fr:٣س + ١|١ − ٢س]] :</div>
+      <div class="pg" data-cfg="r4g"></div>
+      <div class="two">
+        <div class="item"><span class="sub">أ</span>(١) استخدم أي طريقة مناسبة لتبيّن أن [[lim:س ← ٠٫٥]] هـ(س) غير موجودة.<span class="tap"><span class="a">عند س = ٠٫٥ البسط = ٢٫٥ والمقام = ٠. من اليسار (س = ٠٫٤٩٩): المقام موجب صغير ⟸ هـ ← +∞ ، ومن اليمين (س = ٠٫٥٠١): المقام سالب ⟸ هـ ← −∞ ⟸ <b>غير موجودة</b></span></span></div>
+        <div class="item">(٢) اكتب معادلة خط التقارب الرأسي.<span class="tap"><span class="a"><b>س = ٠٫٥</b></span></span></div>
+        <div class="item"><span class="sub">ب</span>(١) أوجد [[lim:س ← ∞]] هـ(س).<span class="tap"><span class="a">[[fr:٣|−٢]] = <b>−١٫٥</b></span></span></div>
+        <div class="item">(٢) اكتب معادلة خط التقارب الأفقي.<span class="tap"><span class="a"><b>ص = −١٫٥</b></span></span></div>
+      </div>
+    </div>
+    <div class="ex">
+      <div class="item"><span class="exn">٥</span> يبيّن الجدولان بعض قيم الدالة د(س) = ١ + ٤ لط س مقرّبة إلى أقرب ٣ منازل عشرية:</div>
+      <div class="exp" data-cfg="r5"></div>
+      <div class="item"><span class="sub">أ</span>أوجد قيمتَي أ ، ب.<span class="tap"><span class="a">أ = د(٦٫٠٠٠١) = ١ + ٤ لط ٦٫٠٠٠١ ≈ <b>٨٫١٦٧</b> &nbsp;،&nbsp; ب = د(٥٫٩٩٩٩) ≈ <b>٨٫١٦٧</b></span></span></div>
+      <div class="item"><span class="sub">ب</span>عبّر عن نهاية د(س) عندما تقترب س من ٦ باستخدام الرموز، وأوجد قيمتها.<span class="tap"><span class="a"><span class="big">[[lim:س ← ٦]] د(س) ≈ ٨٫١٦٧</span> <span class="note">(= ١ + ٤ لط ٦)</span></span></span></div>
+    </div>
+    <div class="ex">
+      <div class="item"><span class="exn">٦</span> رسم محمود جداول قيم تبيّن أن [[lim:س ← ٤<sup>−</sup>]] ر(س) = [[lim:س ← ٤<sup>+</sup>]] ر(س) = [[fr:أ|ب]] ، حيث ر(س) = س<sup>−١</sup> + √(س + ٥) ، س &gt; −٥ ، أ ، ب عددان صحيحان. أوجد قيمة كل من أ ، ب.</div>
+      <div class="steps">
+        <div class="step">ر(س) متصلة عند ٤ ⟸ النهاية = ر(٤)</div>
+        <div class="step">ر(٤) = [[fr:١|٤]] + √٩ = [[fr:١|٤]] + ٣ = [[fr:١٣|٤]]</div>
+        <div class="step"><span class="big">أ = ١٣ ، ب = ٤</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="foot">سبورة تفاعلية — أ. قحطان الرحبي • القلم الرقمي يكتب فوق الصفحة، والأصابع للتمرير والضغط.</div>
+</main>
+
+<div class="pen" id="pen">
+  <button class="tog" id="penTog" title="إظهار/إخفاء أدوات القلم">✏️</button>
+  <button class="c sel" data-c="#111827" style="background:#111827"></button>
+  <button class="c" data-c="#2563eb" style="background:#2563eb"></button>
+  <button class="c" data-c="#dc2626" style="background:#dc2626"></button>
+  <button class="c" data-c="#16a34a" style="background:#16a34a"></button>
+  <button class="hl" data-h="#facc15" style="background:#facc15aa" title="قلم تظليل أصفر">🖍</button>
+  <button class="hl" data-h="#4ade80" style="background:#4ade80aa" title="قلم تظليل أخضر">🖍</button>
+  <button class="hl" data-h="#f472b6" style="background:#f472b6aa" title="قلم تظليل وردي">🖍</button>
+  <button id="eraser" title="ممحاة">🧽</button>
+  <button id="mouse" title="الكتابة بالماوس">🖱️</button>
+  <button id="clear" title="مسح كل الكتابة">🗑️</button>
+</div>
+
+<script>
+/* ---------- helpers ---------- */
+const AD='٠١٢٣٤٥٦٧٨٩';
+const ad=s=>String(s).replace(/\d/g,d=>AD[d]).replace(/\./g,'٫').replace(/-/g,'−');
+function fmt(x,dec=6){if(!isFinite(x))return '—';let v=+x.toFixed(dec);if(Object.is(v,-0))v=0;let s=v.toString();if(/e/.test(s))s=v.toFixed(dec);return ad(s);}
+
+/* templating: [[lim:..]] and [[fr:a|b]] */
+document.body.innerHTML=document.body.innerHTML
+ .replace(/\[\[pw:(.*?)\]\]/g,(m,b)=>{const [n,...cs]=b.split('|');return `<span class="pw"><span>${n} =</span><span class="br">{</span><span class="cs">${cs.map(c=>`<span>${c}</span>`).join('')}</span></span>`;})
+ .replace(/\[\[lim:(.*?)\]\]/g,(m,b)=>`<span class="lim"><span class="lt">نهـا</span><span class="lb">${b}</span></span>`)
+ .replace(/\[\[fr:(.*?)\|(.*?)\]\]/g,(m,a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`);
+
+/* ---------- explorer configs ---------- */
+const H3=[0.1,0.01,0.001];
+const CFG={
+ i1:{f:x=>x*x+1,a:2,L:5,n:'ع',xr:[-0.5,3.6],yr:[-1,12],h:H3},
+ i3:{f:x=>x**3-2*x+1,a:2,L:5,n:'ق',xr:[-2,2.9],yr:[-4,17],h:H3},
+ i4:{f:x=>(x*x-9)/(x-3),a:3,L:6,hole:1,n:'د',xr:[-1,6.5],yr:[-1,10],h:H3},
+ i4b:{f:x=>1/x,a:0,L:null,asym:1,n:'ك',xr:[-3,3],yr:[-8,8],h:H3,dec:4},
+ a3:{f:x=>12-x-x*x,a:3,L:0,n:'ع',xr:[0,4.6],yr:[-10,13],lx:[2.5,2.9,2.95,2.99],rx:[3.5,3.1,3.05,3.01],giv:[2.5,3.5]},
+ a4:{f:x=>x**3+3*x*x-8*x+5,a:1,L:1,n:'ق',xr:[-0.7,2.3],yr:[-1,12],h:H3},
+ a5:{f:x=>x/3+10,a:-27,L:1,n:'د',xr:[-33,-21],yr:[-2,4],h:H3},
+ b1:{f:x=>(21+4*x-x*x)/(x+3),a:-3,L:10,hole:1,n:'د',xr:[-8,4],yr:[0,16],lx:[-3.1,-3.01,-3.001],rx:[-2.9,-2.99,-2.999]},
+ b2:{f:x=>(7*x-4*x**3)/x,a:0,L:7,hole:1,n:'هـ',xr:[-1.6,1.6],yr:[-3,9],rf:1,
+     rx:[0.5,0.1,0.01,0.001],lx:[-0.5,-0.1,-0.01,-0.001],giv:[0.1,0.01,-0.1,-0.01],lab:{'0.5':'أ','0.001':'ب','-0.5':'جـ','-0.001':'د'}},
+ e6:{f:x=>4-2/(3-x),a:3,L:null,asym:1,n:'هـ',xr:[0,6],yr:[-30,30],rf:1,rx:[3.1,3.01,3.001,3.0001],lx:[2.9,2.99,2.999,2.9999],giv:[3.1,3.01,2.9,2.99]},
+ r2:{f:x=>4/(3+2*x),a:1,L:0.8,n:'د',xr:[-1,4],yr:[-0.5,2.5],rf:1,rx:[1.1,1.01,1.001],lx:[0.9,0.99,0.999]},
+ r3:{f:x=>8/(2-3*x),a:-1,L:1.6,n:'هـ',xr:[-4,0.5],yr:[-0.5,4],rf:1,rx:[-0.9,-0.99,-0.999],lx:[-1.1,-1.01,-1.001]},
+ r5:{f:x=>1+4*Math.log(x),a:6,L:1+4*Math.log(6),n:'د',xr:[1,10],yr:[0,11],rf:1,dec:3,rx:[6.1,6.01,6.001,6.0001],lx:[5.9,5.99,5.999,5.9999],giv:[6.1,6.01,6.001,5.9,5.99,5.999],lab:{'6.0001':'أ','5.9999':'ب'}},
+ b3:{f:x=>3/x+11,a:0,L:null,asym:1,n:'ف',xr:[-2,2],yr:[-40,60],rf:1,
+     rx:[0.1,0.05,0.01,0.005,0.001,0.0005],lx:[-0.1,-0.05,-0.01,-0.005,-0.001,-0.0005],giv:[0.1,0.0005,-0.05,-0.01,-0.005,-0.001]}
+};
+
+function niceStep(r){const p=Math.pow(10,Math.floor(Math.log10(r)));const m=r/p;return (m<1.5?1:m<3.5?2:m<7.5?5:10)*p;}
+
+function buildExplorer(el){
+ const c=CFG[el.dataset.cfg];
+ c.lx=c.lx||c.h.map(h=>+(c.a-h).toFixed(6));
+ c.rx=c.rx||c.h.map(h=>+(c.a+h).toFixed(6));
+ c.giv=c.giv||[];c.lab=c.lab||{};
+ const hMax=c.hMax||(c.xr[1]-c.xr[0])/4,hMin=0.0005;
+ const tbl=(side,xs)=>{
+   const cap=side==='L'?'من جهة اليسار':'من جهة اليمين';
+   let r=`<table class="vt"><tr class="cap"><th colspan="2">${cap}</th></tr><tr><th>س</th><th>${c.n}(س)</th></tr>`;
+   xs.forEach(x=>{const k=String(x),g=c.giv.includes(x),lb=c.lab[k];
+     r+=`<tr class="${side}"><td>${ad(k)}</td><td data-x="${k}" class="${g?'giv':'hid'}">${g?fmt(c.f(x),c.dec??6):`<span>${lb||'؟'}</span>`}</td></tr>`;});
+   return r+'</table>';};
+ const tL=tbl('L',c.lx),tR=tbl('R',c.rx);
+ el.innerHTML=`<div class="eg"><canvas></canvas>
+   <div class="ctrl"><button class="btn o play">▶ اقترب</button><input dir="ltr" type="range" min="0" max="100" step="0.1" value="0"><button class="btn g rst">↺</button></div>
+   <div class="ro"><div class="rl"></div><div class="rr"></div></div></div>
+   <div><div class="et">${c.rf?tR+tL:tL+tR}</div><div class="tbar"><button class="btn all">إظهار كل القيم</button><button class="btn g hide">إخفاء</button></div></div>`;
+ const cv=el.querySelector('canvas'),sl=el.querySelector('input'),rl=el.querySelector('.rl'),rr=el.querySelector('.rr');
+ let h=hMax;
+ const toH=v=>hMax*Math.pow(hMin/hMax,v/100);
+ const toV=h=>Math.max(0,Math.min(100,100*Math.log(h/hMax)/Math.log(hMin/hMax)));
+ function draw(){
+   const dpr=Math.min(devicePixelRatio||1,2),W=cv.clientWidth,H=cv.clientHeight;
+   if(!W)return;cv.width=W*dpr;cv.height=H*dpr;const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);
+   const [x0,x1]=c.xr,[y0,y1]=c.yr,p=30;
+   const X=v=>p+(v-x0)/(x1-x0)*(W-2*p),Y=v=>H-p-(v-y0)/(y1-y0)*(H-2*p);
+   x.clearRect(0,0,W,H);x.font='12px Tajawal,sans-serif';x.direction='rtl';
+   const sx=niceStep((x1-x0)/10),sy=niceStep((y1-y0)/8);
+   x.strokeStyle='#eef2f6';x.lineWidth=1;
+   for(let v=Math.ceil(x0/sx)*sx;v<=x1;v+=sx){x.beginPath();x.moveTo(X(v),p);x.lineTo(X(v),H-p);x.stroke();}
+   for(let v=Math.ceil(y0/sy)*sy;v<=y1;v+=sy){x.beginPath();x.moveTo(p,Y(v));x.lineTo(W-p,Y(v));x.stroke();}
+   const ax=Y(Math.min(Math.max(0,y0),y1)),ay=X(Math.min(Math.max(0,x0),x1));
+   x.strokeStyle='#475569';x.lineWidth=1.5;
+   x.beginPath();x.moveTo(p,ax);x.lineTo(W-p,ax);x.moveTo(ay,p);x.lineTo(ay,H-p);x.stroke();
+   x.fillStyle='#64748b';x.textAlign='center';
+   for(let v=Math.ceil(x0/sx)*sx;v<=x1+1e-9;v+=sx){const r=+v.toFixed(6);if(Math.abs(r)<1e-9&&ay>p+2&&ay<W-p-2)continue;x.fillText(ad(r),X(r),ax+15);}
+   x.textAlign='right';
+   for(let v=Math.ceil(y0/sy)*sy;v<=y1+1e-9;v+=sy){const r=+v.toFixed(6);if(Math.abs(r)<1e-9)continue;x.fillText(ad(r),ay-4,Y(r)+4);}
+   x.save();x.beginPath();x.rect(p,p,W-2*p,H-2*p);x.clip();
+   // guides
+   x.setLineDash([6,5]);x.lineWidth=1.5;
+   x.strokeStyle='#94a3b8';x.beginPath();x.moveTo(X(c.a),p);x.lineTo(X(c.a),H-p);x.stroke();
+   if(c.L!==null){x.strokeStyle='#16a34a';x.beginPath();x.moveTo(p,Y(c.L));x.lineTo(W-p,Y(c.L));x.stroke();}
+   x.setLineDash([]);
+   // curve
+   x.strokeStyle='#2f7896';x.lineWidth=3;x.beginPath();let pen=false,prev=null;const big=(y1-y0)*4;
+   for(let i=0;i<=900;i++){const xv=x0+(x1-x0)*i/900,yv=c.f(xv);
+     const brk=!isFinite(yv)||yv>y1+big||yv<y0-big||(c.asym&&prev!==null&&(prev-c.a)*(xv-c.a)<=0);
+     if(brk){pen=false;prev=xv;continue;}
+     if(!pen){x.moveTo(X(xv),Y(yv));pen=true;}else x.lineTo(X(xv),Y(yv));prev=xv;}
+   x.stroke();
+   if(c.L!==null){x.beginPath();x.arc(X(c.a),Y(c.L),6,0,7);
+     if(c.hole){x.fillStyle='#fff';x.fill();x.strokeStyle='#2f7896';x.lineWidth=2.5;x.stroke();}
+     else{x.fillStyle='#16a34a';x.fill();}}
+   // moving points
+   [[-1,'#2563eb'],[1,'#dc2626']].forEach(([s,col])=>{
+     const xv=c.a+s*h,yv=c.f(xv);x.strokeStyle=col;x.fillStyle=col;
+     if(yv>=y0&&yv<=y1){x.setLineDash([4,4]);x.lineWidth=1.5;x.beginPath();
+       x.moveTo(X(xv),Y(yv));x.lineTo(X(xv),ax);x.moveTo(X(xv),Y(yv));x.lineTo(ay,Y(yv));x.stroke();x.setLineDash([]);
+       x.beginPath();x.arc(X(xv),Y(yv),6.5,0,7);x.fill();}
+     else{const ey=yv>y1?p+8:H-p-8;x.beginPath();x.moveTo(X(xv),ey+(yv>y1?-8:8));x.lineTo(X(xv)-6,ey);x.lineTo(X(xv)+6,ey);x.fill();}
+     x.beginPath();x.arc(X(xv),ax,4.5,0,7);x.fill();
+   });
+   x.restore();
+   const d=c.dec??4;
+   rl.innerHTML=`<span class="L">من اليسار:</span> س = ${fmt(c.a-h,4)} ⟸ ${c.n}(س) = ${fmt(c.f(c.a-h),d)}`;
+   rr.innerHTML=`<span class="R">من اليمين:</span> س = ${fmt(c.a+h,4)} ⟸ ${c.n}(س) = ${fmt(c.f(c.a+h),d)}`;
+ }
+ sl.oninput=()=>{h=toH(+sl.value);draw();};
+ let anim=null;
+ el.querySelector('.play').onclick=()=>{cancelAnimationFrame(anim);const v0=+sl.value>=99?0:+sl.value,t0=performance.now();
+   const st=t=>{const k=Math.min(1,(t-t0)/2600),v=v0+(100-v0)*k;sl.value=v;h=toH(v);draw();if(k<1)anim=requestAnimationFrame(st);};anim=requestAnimationFrame(st);};
+ el.querySelector('.rst').onclick=()=>{cancelAnimationFrame(anim);sl.value=0;h=hMax;draw();};
+ const reveal=td=>{const xv=+td.dataset.x;if(td.classList.contains('hid')){const lb=c.lab[td.dataset.x];
+     td.innerHTML=(lb?lb+' = ':'')+fmt(c.f(xv),c.dec??6);td.classList.remove('hid');td.classList.add('new');}
+   h=Math.max(Math.abs(xv-c.a),hMin);sl.value=toV(h);draw();};
+ el.querySelectorAll('td[data-x]').forEach(td=>td.onclick=()=>reveal(td));
+ el.querySelector('.all').onclick=()=>el.querySelectorAll('td.hid').forEach(td=>{const lb=c.lab[td.dataset.x];
+   td.innerHTML=(lb?lb+' = ':'')+fmt(c.f(+td.dataset.x),c.dec??6);td.classList.remove('hid');td.classList.add('new');});
+ el.querySelector('.hide').onclick=()=>el.querySelectorAll('td[data-x]').forEach(td=>{if(c.giv.includes(+td.dataset.x))return;
+   td.className='hid';td.innerHTML=`<span>${c.lab[td.dataset.x]||'؟'}</span>`;});
+ new ResizeObserver(draw).observe(cv);draw();
+}
+document.querySelectorAll('.exp').forEach(buildExplorer);
+
+
+/* ---------- piecewise / multi-function graphs ---------- */
+const NV='#312e81',GR='#16a34a',RD='#dc2626',TL='#2f7896';
+const lin=(x1,y1,x2,y2)=>x=>y1+(y2-y1)*(x-x1)/(x2-x1);
+const L2=x=>x<=7.7?5.2-1.125*(x-7.7)**2:5.2-1.418*(x-7.7)**2;
+const PGC={
+ b4:{xr:[-1.5,6],yr:[-1,4],probes:[2],F:[{n:'د',col:TL,P:[[x=>2,-1.5,2],[x=>2,2,6]],pts:[[2,2,1]],val:{2:null}}]},
+ b5:{xr:[-6,9],yr:[-2,15],probes:[5],F:[{n:'د',col:TL,P:[[x=>x+5,-6,5],[x=>x+5,5,9]],pts:[[5,10,1]],val:{5:null}}]},
+ b6:{xr:[-8,9],yr:[-2,17],probes:[0,6],F:[{n:'د',col:TL,P:[[x=>x+7,-8,0],[x=>x+7,0,6],[x=>x+7,6,9]],pts:[[0,7,1],[6,13,1]],val:{0:null,6:null}}]},
+ p1:{xr:[-1.5,6.5],yr:[-1,5],probes:[2],F:[{n:'د',col:TL,P:[[x=>x+1,-1.5,2],[x=>5-x,2,6.5]],pts:[[2,3,0]],val:{2:3}}]},
+ p2:{xr:[-1.5,5.5],yr:[-1,5],probes:[1],F:[{n:'ر',col:TL,P:[[x=>x+1,-1.5,1],[x=>4-x,1,5.5]],pts:[[1,2,0],[1,3,1]],val:{1:2}}]},
+ c1:{xr:[-0.5,8.5],yr:[-0.5,5.5],probes:[3,5],F:[{n:'ك',col:NV,P:[[x=>2,0,3],[x=>x-1,3,5],[x=>1,5,8]],pts:[[3,2,1],[5,4,0],[5,1,1]],val:{3:null,5:4}}]},
+ c2:{xr:[-0.5,8.5],yr:[-0.5,5.5],probes:[3],F:[
+   {n:'م',col:NV,P:[[lin(0,2,3,4),0,3],[x=>1+3*((8-x)/5)**2,3,8]],pts:[[3,4,1]],val:{3:null}},
+   {n:'ن',col:GR,P:[[lin(0,5,3,1),0,3],[lin(3,5,8,3),3,8]],pts:[[3,1,1],[3,5,0]],val:{3:5}}]},
+ c3:{xr:[-3.5,7],yr:[-0.5,6],probes:[-2,1,6],F:[{n:'ك',col:NV,P:[[x=>1,-2,1],[x=>-0.8*x+5.8,1,6]],pts:[[-2,1,1],[1,1,0],[1,5,1],[6,1,0]],val:{'-2':null,1:1,6:1}}]},
+ c4:{xr:[-3.5,6.5],yr:[-0.5,5.5],probes:[1],F:[{n:'ع',col:GR,P:[[x=>x+3,-2,1],[lin(1,2,5,1),1,5]],pts:[[-2,1,0],[1,4,1],[1,3,0],[1,2,1],[5,1,0]],val:{1:3}}]},
+ c5:{xr:[-3.6,10.6],yr:[-4.2,5.8],probes:[2,3,5,6],F:[
+   {n:'ك',col:NV,P:[[x=>x+2,-3,2],[lin(3,3,10,-3),3,10]],pts:[[-3,-1,1],[2,4,1],[2,-2,0],[3,3,0],[10,-3,0]],val:{2:-2,3:3,5:lin(3,3,10,-3)(5),6:lin(3,3,10,-3)(6)}},
+   {n:'ل',col:RD,P:[[x=>(x-3)**2/9-3,-3,3],[L2,5,10]],pts:[[-3,1,0],[3,-3,1],[5,-3,0],[6,L2(6),1],[10,L2(10),1]],val:{2:(2-3)**2/9-3,3:null,5:-3,6:null}}]},
+ c6:{xr:[-0.5,8.5],yr:[-0.5,5.5],probes:[1,2,4,5,6],F:[
+   {n:'ع',col:TL,P:[[x=>5-x,0,3],[x=>2,3,4],[x=>2-(x-4)**2,4,5],[x=>1+3*Math.pow((x-5)/3,0.37),5,8]],pts:[[1,4,1]],val:{1:null,2:3,4:2,5:1,6:1+3*Math.pow(1/3,0.37)}},
+   {n:'ك',col:RD,P:[[x=>x+1,0,4],[x=>x/2+1,4,8]],pts:[[4,5,1],[4,3,0]],val:{1:2,2:3,4:3,5:3.5,6:4}}]},
+ c7:{xr:[-4.5,12.5],yr:[-1.5,9],probes:[3.5,-1,'inf'],aV:[3.5],aH:[4],F:[{n:'د',col:TL,P:[[x=>(25-8*x)/(7-2*x),-60,3.5],[x=>(25-8*x)/(7-2*x),3.5,60]],val:{'3.5':null,'-1':11/3}}]},
+ q1a:{sch:1,noY:1,xr:[-1.2,5],yr:[-0.6,4],probes:[1],ticks:[[1,'جـ'],[2.5,'أ'],[4,'ب']],F:[{n:'د',col:NV,P:[[x=>0.25*(x-1)**2+1,-1,4.6]],pts:[[1,1,1]]}]},
+ q1b:{sch:1,noY:1,xr:[-1.2,5],yr:[-0.6,4],probes:[1.5],ticks:[[-0.6,'أ'],[1.5,'جـ'],[3,'ب']],F:[{n:'هـ',col:NV,P:[[x=>3,-1.1,1.5],[x=>2,1.5,4.6]],pts:[[1.5,3,1],[1.5,2,0]]}]},
+ q1c:{sch:1,noY:1,xr:[-1.2,5],yr:[-3,5],probes:[1.5],aV:[2.5],ticks:[[1.5,'جـ'],[3,'أ'],[4,'ب']],F:[{n:'ع',col:NV,P:[[x=>1+1/(2.5-x),-1,2.5],[x=>1-1/(2*(x-2.5)),2.5,4.6]]}]},
+ q1d:{sch:1,noY:1,xr:[-1.2,5],yr:[-0.6,4],probes:[2],ticks:[[0.5,'أ'],[2,'جـ'],[3,'ب']],F:[{n:'ف',col:NV,P:[[x=>3-2/(x+0.5),0.3,4]],pts:[[2,2.2,1],[2,1.4,0]]}]},
+ q1e:{sch:1,noY:1,xr:[-1.2,5],yr:[-0.6,4],probes:[1],ticks:[[-0.3,'أ'],[1,'جـ'],[3.5,'ب']],F:[{n:'ك',col:NV,P:[[x=>3-0.05*x**3,-0.5,4.1]],pts:[[1,2.95,1]]}]},
+ q1f:{sch:1,noY:1,xr:[-1.2,5],yr:[-0.6,4],probes:[3],ticks:[[0.3,'أ'],[1.2,'ب'],[3,'جـ']],F:[{n:'م',col:NV,P:[[lin(0,2.8,2.6,0.4),-0.3,2.6],[lin(3.4,0.4,4.2,3),3.4,4.3]],pts:[[2.6,0.4,1],[3,0.4,0],[3.4,0.4,1]]}]},
+ e2:{xr:[-1,9],yr:[-10,10],probes:[2],aV:[2],F:[{n:'هـ',col:TL,P:[[x=>6/(x-2),-5,2],[x=>6/(x-2),2,20]],val:{2:null}}]},
+ e4:{xr:[-10,5],yr:[-6,3],probes:[-3,-8,3,'inf'],aV:[-8,-3,3],aH:[2],F:[{n:'د',col:TL,P:[[x=>2-14/(x+3)**2,-1e4,-3],[x=>2-14/(x+3)**2,-3,1e4]],val:{'-3':null,'-8':2-14/25,3:2-14/36}}]},
+ e7:{xr:[-4.6,12.6],yr:[-4.5,7.8],probes:[8,0,1.5],aV:[-4,-2,0,2,4,6,8,10,12],aH:[1],F:[{n:'ك',col:NV,P:[-4,-2,0,2,4,6,8,10].map(a0=>{const cap=(((a0/2)%2)+2)%2===0,cx=a0+1;return [x=>cap?1-Math.tan(Math.PI*(x-cx)/2)**2:1+Math.tan(Math.PI*(x-cx)/2)**2,a0+1e-6,a0+2-1e-6];}),val:{8:null,0:null}}]},
+ k1:{xr:[-0.5,6.8],yr:[-0.5,5],probes:[1,2,4,5],F:[{n:'د',col:TL,P:[[x=>0.5*x+1,0,2],[x=>4-0.5*(x-2),2,6.5]],pts:[[1,1.5,1],[2,2,1],[2,4,0],[4,3,1],[4,1,0]],val:{1:null,2:4,4:1,5:2.5}}]},
+ r2g:{xr:[-6,6],yr:[-3,4.5],probes:[-1.5,1],aV:[-1.5],F:[{n:'د',col:TL,P:[[x=>4/(3+2*x),-1e3,-1.5],[x=>4/(3+2*x),-1.5,1e3]],val:{'-1.5':null,1:0.8}}]},
+ r4g:{xr:[-5,6],yr:[-8,6],probes:[0.5,'inf'],aV:[0.5],aH:[-1.5],F:[{n:'هـ',col:TL,P:[[x=>(3*x+1)/(1-2*x),-1e4,0.5],[x=>(3*x+1)/(1-2*x),0.5,1e4]],val:{'0.5':null}}]},
+ inf1:{xr:[-12,12],yr:[-2.5,2.5],probes:['inf'],aH:[1.5,-1.5],F:[{n:'ق',col:TL,P:[[x=>(3*x-1)/Math.sqrt(4*x*x+5),-1e5,1e5]]}]},
+ inf2:{xr:[-15,15],yr:[-6,8],probes:['inf',1.5],aV:[1.5],aH:[2,-1],F:[{n:'هـ',col:TL,P:[[x=>(Math.sqrt(9*x*x+2)+x)/(2*x-3),-1e5,1.5],[x=>(Math.sqrt(9*x*x+2)+x)/(2*x-3),1.5,1e5]],val:{'1.5':null}}]},
+ inf3:{xr:[-10,10],yr:[-4,8],probes:['inf',-0.5],aV:[-0.5],aH:[3,2],F:[{n:'ل',col:TL,P:[[x=>(5*x+Math.abs(x))/(2*x+1),-1e5,-0.5],[x=>(5*x+Math.abs(x))/(2*x+1),-0.5,1e5]],val:{'-0.5':null}}]},
+ inf4:{xr:[-8,8],yr:[-10,10],probes:['inf',0],aV:[0],F:[{n:'م',col:TL,P:[[x=>(x*x+1)/x,-1e5,0],[x=>(x*x+1)/x,0,1e5]],val:{0:null}}]},
+ ty1:{xr:[-15,15],yr:[-1,4],probes:['inf'],aH:[2],F:[{n:'د',col:TL,P:[[x=>(6*x*x-x+2)/(3*x*x+4),-1e5,1e5]]}]},
+ ty2:{xr:[-10,10],yr:[-25,25],probes:['inf',1],aV:[1],F:[{n:'هـ',col:TL,P:[[x=>(2*x*x+1)/(x-1),-1e5,1],[x=>(2*x*x+1)/(x-1),1,1e5]],val:{1:null}}]},
+ ty2b:{xr:[-8,8],yr:[-20,60],probes:['inf',-2],aV:[-2],F:[{n:'ك',col:TL,P:[[x=>x**3/(x+2),-1e5,-2],[x=>x**3/(x+2),-2,1e5]],val:{'-2':null}}]},
+ ty3:{xr:[-12,12],yr:[-2,3],probes:['inf'],aH:[0],F:[{n:'ع',col:TL,P:[[x=>(3*x+2)/(x*x+1),-1e5,1e5]]}]},
+ n1:{xr:[-12,20],yr:[-8,12],probes:['inf',3],aV:[3],aH:[2],tab:1,F:[{n:'د',col:TL,P:[[x=>(2*x+1)/(x-3),-1e5,3],[x=>(2*x+1)/(x-3),3,1e5]],val:{3:null}}]}
+};
+function evF(fn,x){for(const [f,a,b] of fn.P){if(x>a-1e-12&&x<b+1e-12)return f(x);}return NaN;}
+function buildPG(el){
+ const c=PGC[el.dataset.cfg];let a=c.probes[0],h=1,v=0;
+ const lbl=p=>p==='inf'?'س ← ±∞':'س ← '+ad(p);
+ let tab='';
+ if(c.tab){const f=c.F[0],r=(xs,cap,cls)=>`<table class="vt"><tr class="cap"><th colspan="2">${cap}</th></tr><tr><th>س</th><th>${f.n}(س)</th></tr>`+xs.map(x=>`<tr class="${cls}"><td>${ad(x)}</td><td class="hid" data-x="${x}"><span>؟</span></td></tr>`).join('')+'</table>';
+   tab=`<div class="et">${r([10,100,1000,10000],'س ← ∞','R')}${r([-10,-100,-1000,-10000],'س ← −∞','L')}</div><div class="tbar"><button class="btn all">إظهار كل القيم</button></div>`;}
+ el.classList.add('exp');
+ el.innerHTML=`<div class="eg"><canvas></canvas><div class="pbs">${c.probes.map(p=>`<button class="btn g pb" data-p="${p}">${lbl(p)}</button>`).join('')}</div>
+  <div class="ctrl"><button class="btn o play">▶ اقترب</button><input dir="ltr" type="range" min="0" max="100" step="0.1" value="0"><button class="btn g rst">↺</button></div></div>
+  <div><div class="pro"></div>${tab}</div>`;
+ const cv=el.querySelector('canvas'),sl=el.querySelector('input'),ro=el.querySelector('.pro');
+ const setV=()=>{v=+sl.value;h=a==='inf'?Math.pow(10,v/25):1*Math.pow(0.0005,v/100);};
+ const fv=y=>isFinite(y)?fmt(y,4):'غير معرّفة';
+ function draw(){
+  const dpr=Math.min(devicePixelRatio||1,2),W=cv.clientWidth,H=cv.clientHeight;if(!W)return;
+  cv.width=W*dpr;cv.height=H*dpr;const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);
+  const [x0,x1]=c.xr,[y0,y1]=c.yr,p=30,X=t=>p+(t-x0)/(x1-x0)*(W-2*p),Y=t=>H-p-(t-y0)/(y1-y0)*(H-2*p);
+  x.clearRect(0,0,W,H);x.font='12px Tajawal,sans-serif';x.direction='rtl';
+  const sx=niceStep((x1-x0)/12),sy=niceStep((y1-y0)/8);
+  x.strokeStyle='#e6edf3';x.lineWidth=1;
+  for(let t=Math.ceil(x0/sx)*sx;t<=x1;t+=sx){x.beginPath();x.moveTo(X(t),p);x.lineTo(X(t),H-p);x.stroke();}
+  for(let t=Math.ceil(y0/sy)*sy;t<=y1;t+=sy){x.beginPath();x.moveTo(p,Y(t));x.lineTo(W-p,Y(t));x.stroke();}
+  const ax=Y(Math.min(Math.max(0,y0),y1)),ay=X(Math.min(Math.max(0,x0),x1));
+  x.strokeStyle='#475569';x.lineWidth=1.5;x.beginPath();x.moveTo(p,ax);x.lineTo(W-p,ax);x.moveTo(ay,p);x.lineTo(ay,H-p);x.stroke();
+  x.fillStyle='#64748b';x.textAlign='center';
+  if(c.ticks){x.font='bold 17px Tajawal,sans-serif';x.fillStyle='#1f2937';c.ticks.forEach(([t,l])=>{x.fillText(l,X(t),ax+24);x.fillRect(X(t)-0.75,ax-4,1.5,8);});x.font='12px Tajawal,sans-serif';}
+  else for(let t=Math.ceil(x0/sx)*sx;t<=x1+1e-9;t+=sx){const r=+t.toFixed(6);if(Math.abs(r)<1e-9)continue;x.fillText(ad(r),X(r),ax+15);}
+  x.textAlign='right';if(!c.noY)for(let t=Math.ceil(y0/sy)*sy;t<=y1+1e-9;t+=sy){const r=+t.toFixed(6);if(Math.abs(r)<1e-9)continue;x.fillText(ad(r),ay-4,Y(r)+4);}
+  x.save();x.beginPath();x.rect(p,p,W-2*p,H-2*p);x.clip();
+  x.setLineDash([6,5]);x.lineWidth=1.6;
+  (c.aV||[]).forEach(t=>{x.strokeStyle=RD;x.beginPath();x.moveTo(X(t),p);x.lineTo(X(t),H-p);x.stroke();x.fillStyle=RD;x.textAlign='right';x.fillText('س = '+ad(t),X(t)-4,p+14);});
+  (c.aH||[]).forEach(t=>{x.strokeStyle=GR;x.beginPath();x.moveTo(p,Y(t));x.lineTo(W-p,Y(t));x.stroke();x.fillStyle=GR;x.textAlign='left';x.fillText('ص = '+ad(t),p+4,Y(t)-5);});
+  if(a!=='inf'){x.strokeStyle='#94a3b8';x.beginPath();x.moveTo(X(a),p);x.lineTo(X(a),H-p);x.stroke();}
+  x.setLineDash([]);
+  const big=(y1-y0)*3;
+  c.F.forEach(fn=>{x.strokeStyle=fn.col;x.lineWidth=3;
+    fn.P.forEach(([f,pa,pb])=>{const s0=Math.max(pa,x0),s1=Math.min(pb,x1);if(s1<=s0)return;x.beginPath();let pen=false;
+      for(let i=0;i<=500;i++){const t=s0+(s1-s0)*i/500,y=f(t);if(!isFinite(y)||y>y1+big||y<y0-big){pen=false;continue;}
+        if(!pen){x.moveTo(X(t),Y(y));pen=true;}else x.lineTo(X(t),Y(y));}x.stroke();});
+    (fn.pts||[]).forEach(([px,py,op])=>{x.beginPath();x.arc(X(px),Y(py),5.5,0,7);x.fillStyle=op?'#fff':fn.col;x.fill();x.lineWidth=2.2;x.strokeStyle=fn.col;x.stroke();});
+    const lx=fn.P[fn.P.length-1][2]>x1?x1-(x1-x0)*0.12:fn.P[fn.P.length-1][2]-(x1-x0)*0.05,ly=evF(fn,lx);
+    if(isFinite(ly)&&ly<y1&&ly>y0){x.fillStyle=fn.col;x.font='bold 14px Tajawal,sans-serif';x.textAlign='center';x.fillText(fn.n+'(س)',X(lx),Y(ly)-10);x.font='12px Tajawal,sans-serif';}
+  });
+  const xs=a==='inf'?[[-h,'#2563eb'],[h,'#dc2626']]:[[a-h,'#2563eb'],[a+h,'#dc2626']];
+  c.F.forEach(fn=>xs.forEach(([t,col])=>{const y=evF(fn,t);if(!isFinite(y))return;
+    if(t<x0||t>x1){const ex=t<x0?p+10:W-p-10,ey=Math.max(p+8,Math.min(H-p-8,Y(y)));x.fillStyle=col;x.beginPath();x.moveTo(ex+(t<x0?-8:8),ey);x.lineTo(ex,ey-6);x.lineTo(ex,ey+6);x.fill();return;}
+    if(y<y0||y>y1){const ey=y>y1?p+10:H-p-10;x.fillStyle=col;x.beginPath();x.moveTo(X(t),ey+(y>y1?-8:8));x.lineTo(X(t)-6,ey);x.lineTo(X(t)+6,ey);x.fill();return;}
+    x.beginPath();x.arc(X(t),Y(y),6,0,7);x.fillStyle=col;x.fill();x.lineWidth=2;x.strokeStyle=fn.col;x.stroke();}));
+  x.restore();
+  let html='';
+  if(a==='inf'){html=`<div><b>س ← ∞ :</b> س = ${fmt(h,1)} &nbsp;|&nbsp; <b>س ← −∞ :</b> س = ${fmt(-h,1)}</div>`;
+    c.F.forEach(fn=>{html+=`<div><b style="color:${fn.col}">${fn.n}(س)</b>: <span class="R">عند ${fmt(h,1)}</span> = ${fv(evF(fn,h))} &nbsp; <span class="L">عند ${fmt(-h,1)}</span> = ${fv(evF(fn,-h))}</div>`;});}
+  else{html=`<div><span class="L">يسار:</span> س = ${fmt(a-h,4)} &nbsp;|&nbsp; <span class="R">يمين:</span> س = ${fmt(a+h,4)}</div>`;
+    c.F.forEach(fn=>{const k=String(a),vv=fn.val&&k in fn.val?`&nbsp;|&nbsp; ${fn.n}(${ad(a)}) = ${fn.val[k]===null?'<b>غير معرّفة</b>':fmt(fn.val[k],4)}`:'';
+      html+=`<div><b style="color:${fn.col}">${fn.n}(س)</b>: <span class="L">من اليسار</span> ${fv(evF(fn,a-h))} &nbsp; <span class="R">من اليمين</span> ${fv(evF(fn,a+h))} ${vv}</div>`;});}
+  ro.innerHTML=c.sch?'<div>رسم توضيحي: اضغط ▶ لترى الاقتراب من س = جـ من الجهتين.</div>':html;
+ }
+ const pick=b=>{el.querySelectorAll('.pb').forEach(o=>o.classList.toggle('on',o===b));a=b.dataset.p==='inf'?'inf':+b.dataset.p;sl.value=0;setV();draw();};
+ el.querySelectorAll('.pb').forEach(b=>b.onclick=()=>pick(b));
+ sl.oninput=()=>{setV();draw();};
+ let anim=null;
+ el.querySelector('.play').onclick=()=>{cancelAnimationFrame(anim);const v0=+sl.value>=99?0:+sl.value,t0=performance.now();
+   const st=t=>{const k=Math.min(1,(t-t0)/2600);sl.value=v0+(100-v0)*k;setV();draw();if(k<1)anim=requestAnimationFrame(st);};anim=requestAnimationFrame(st);};
+ el.querySelector('.rst').onclick=()=>{cancelAnimationFrame(anim);sl.value=0;setV();draw();};
+ el.querySelectorAll('td[data-x]').forEach(td=>td.onclick=()=>{td.textContent=fmt(evF(c.F[0],+td.dataset.x),4);td.className='new';});
+ const all=el.querySelector('.all');if(all)all.onclick=()=>el.querySelectorAll('td.hid').forEach(td=>td.click());
+ new ResizeObserver(draw).observe(cv);pick(el.querySelector('.pb'));
+}
+document.querySelectorAll('.pg').forEach(buildPG);
+
+/* ---------- step reveal ---------- */
+document.querySelectorAll('.steps').forEach(box=>{
+ const st=[...box.querySelectorAll('.step')];
+ const hd=document.createElement('div');hd.className='sh';
+ hd.innerHTML=`<span>💡 خطوات الحل (اضغط للخطوة التالية) <b class="cnt"></b></span><span><button class="btn g rs">↺ إخفاء</button></span>`;
+ box.prepend(hd);const cnt=hd.querySelector('.cnt');
+ const upd=()=>{cnt.textContent=ad(`${st.filter(s=>s.classList.contains('on')).length}/${st.length}`);};
+ box.addEventListener('click',e=>{if(e.target.closest('.rs')){st.forEach(s=>s.classList.remove('on'));upd();return;}
+   const n=st.find(s=>!s.classList.contains('on'));if(n)n.classList.add('on');upd();});
+ upd();
+});
+/* ---------- tap to reveal ---------- */
+document.querySelectorAll('.tap').forEach(t=>t.onclick=()=>t.classList.toggle('on'));
+/* ---------- quizzes ---------- */
+document.querySelectorAll('.quiz').forEach(q=>{const ans=+q.dataset.ans,fb=q.querySelector('.fb');
+ q.querySelectorAll('.ops button').forEach((b,i)=>b.onclick=()=>{
+   q.querySelectorAll('.ops button').forEach(o=>o.classList.remove('no'));
+   if(i===ans){b.classList.add('ok');fb.innerHTML='<span class="G">✔ أحسنت! إجابة صحيحة</span>';}
+   else{b.classList.add('no');fb.innerHTML='<span class="R">✘ حاول مرة أخرى</span>';}});});
+
+/* ---------- stylus ink (per section) ---------- */
+let color='#111827',erase=false,mouseOn=false,cur=null,last=null,hl=null,tmp=null;
+const secs=[...document.querySelectorAll('.sec, .hero')];
+secs.forEach(s=>{if(getComputedStyle(s).position==='static')s.style.position='relative';
+ const cv=document.createElement('canvas');cv.className='ink';s.appendChild(cv);s._ink=cv;cv._w=0;cv._h=0;
+ const fit=()=>{const w=s.offsetWidth,h=s.offsetHeight;if(w===cv._w&&h<=cv._h)return;
+   const dpr=Math.min(devicePixelRatio||1,2),tmp=document.createElement('canvas');tmp.width=cv.width;tmp.height=cv.height;
+   if(cv.width)tmp.getContext('2d').drawImage(cv,0,0);
+   cv._w=w;cv._h=Math.max(h,cv._h);cv.width=w*dpr;cv.height=cv._h*dpr;cv.style.width=w+'px';cv.style.height=cv._h+'px';
+   const ctx=cv.getContext('2d');if(tmp.width)ctx.drawImage(tmp,0,0);ctx.setTransform(dpr,0,0,dpr,0,0);};
+ new ResizeObserver(fit).observe(s);fit();});
+const canDraw=e=>e.pointerType==='pen'||(mouseOn&&e.pointerType==='mouse');
+document.addEventListener('touchstart',e=>{if([...e.touches].some(t=>t.touchType==='stylus'))e.preventDefault();},{passive:false});
+document.addEventListener('touchmove',e=>{if(cur&&[...e.touches].some(t=>t.touchType==='stylus'))e.preventDefault();},{passive:false});
+document.addEventListener('pointerdown',e=>{if(!canDraw(e)||e.target.closest('.pen'))return;
+ const s=e.target.closest('.sec, .hero');if(!s)return;e.preventDefault();cur=s._ink;const r=cur.getBoundingClientRect();
+ last=[e.clientX-r.left,e.clientY-r.top];
+ if(hl&&!erase){tmp=document.createElement('canvas');tmp.className='ink';tmp.width=cur.width;tmp.height=cur.height;tmp.style.width=cur.style.width;tmp.style.height=cur.style.height;tmp.style.opacity='.4';s.appendChild(tmp);const k=cur.width/cur._w;tmp.getContext('2d').setTransform(k,0,0,k,0,0);}
+ dot(last);});
+document.addEventListener('pointermove',e=>{if(!cur||!canDraw(e))return;e.preventDefault();
+ const r=cur.getBoundingClientRect(),evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];
+ evs.forEach(ev=>{const pt=[ev.clientX-r.left,ev.clientY-r.top];line(last,pt,ev.pressure);last=pt;});});
+['pointerup','pointercancel'].forEach(t=>document.addEventListener(t,()=>{if(tmp&&cur){const ctx=cur.getContext('2d');ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalCompositeOperation='source-over';ctx.globalAlpha=.4;ctx.drawImage(tmp,0,0);ctx.restore();tmp.remove();}tmp=null;cur=null;}));
+const tctx=()=>(tmp||cur).getContext('2d');
+function sty(ctx,pr){ctx.globalCompositeOperation=erase?'destination-out':'source-over';const cl=tmp?hl:color;ctx.strokeStyle=cl;ctx.fillStyle=cl;
+ ctx.lineWidth=erase?26:tmp?20:2+(pr||0.5)*2.5;ctx.lineCap='round';ctx.lineJoin='round';}
+function line(a,b,pr){const ctx=tctx();sty(ctx,pr);ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();}
+function dot(a){const ctx=tctx();sty(ctx,.5);ctx.beginPath();ctx.arc(a[0],a[1],ctx.lineWidth/2,0,7);ctx.fill();}
+const pb=document.getElementById('pen');
+pb.querySelectorAll('.c').forEach(b=>b.onclick=()=>{pb.querySelectorAll('.c,.hl,#eraser').forEach(o=>o.classList.remove('sel'));b.classList.add('sel');color=b.dataset.c;erase=false;hl=null;});
+pb.querySelectorAll('.hl').forEach(b=>b.onclick=()=>{pb.querySelectorAll('.c,.hl,#eraser').forEach(o=>o.classList.remove('sel'));b.classList.add('sel');hl=b.dataset.h;erase=false;});
+document.getElementById('eraser').onclick=function(){pb.querySelectorAll('.c,.hl').forEach(o=>o.classList.remove('sel'));this.classList.add('sel');erase=true;hl=null;};
+document.getElementById('mouse').onclick=function(){mouseOn=!mouseOn;this.classList.toggle('sel',mouseOn);};
+document.getElementById('clear').onclick=()=>secs.forEach(s=>{const c=s._ink,ctx=c.getContext('2d');ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,c.width,c.height);ctx.restore();});
+document.getElementById('penTog').onclick=()=>pb.classList.toggle('min');
+</script>
+</body>
+</html>
