@@ -134,6 +134,7 @@ canvas.ink{position:absolute;top:0;left:0;pointer-events:none;z-index:20}
   <a href="#t3">تمارين ٣-٣</a>
   <a href="#i8">٨ الاتصال</a>
   <a href="#t4">تمارين ٣-٤</a>
+  <a href="#zz">تدريبات ٠/٠</a>
   <a href="#rv">مراجعة الوحدة</a>
 </nav>
 
@@ -867,6 +868,108 @@ canvas.ink{position:absolute;top:0;left:0;pointer-events:none;z-index:20}
       </div>
     </div>
   </section>
+
+  <!-- ===== 0/0 WORKSHEET ===== -->
+  <section class="sec" id="zz">
+    <span class="tag">تدريبات إضافية</span>
+    <h3>النهايات عند نقطة — حالة عدم التعيين [[fr:٠|٠]]</h3>
+    <div class="q">ماذا نفعل إذا عوّضنا مباشرة وحصلنا على [[fr:٠|٠]] ؟</div>
+    <div class="rule"><b>طريقة الحل:</b> ١) عوّض بقيمة س مباشرة ⟸ ستحصل على [[fr:٠|٠]] &nbsp; ٢) حلّل البسط والمقام &nbsp; ٣) اختصر العامل المشترك &nbsp; ٤) عوّض مرة أخرى لإيجاد النهاية.<br><span class="note">تذكّر: أ<sup>٢</sup> − ب<sup>٢</sup> = (أ − ب)(أ + ب) ، أ<sup>٣</sup> − ب<sup>٣</sup> = (أ − ب)(أ<sup>٢</sup> + أب + ب<sup>٢</sup>) ، أ<sup>٣</sup> + ب<sup>٣</sup> = (أ + ب)(أ<sup>٢</sup> − أب + ب<sup>٢</sup>)</span></div>
+    <div class="lbl" style="font-size:19px;margin-top:16px">المستوى الأول: فرق بين مربعين وثلاثي حدود بسيط</div>
+    <div class="two">
+      <div class="ex" style="margin-top:6px"><div class="item"><span class="exn">١</span> أوجد: <span class="math">[[lim:س ← ٣]] [[fr:س<sup>٢</sup> − ٩|س − ٣]]</span></div>
+        <div class="steps">
+          <div class="step">التعويض المباشر: [[fr:٠|٠]] ⟸ عدم تعيين</div>
+          <div class="step">[[fr:(س − ٣)(س + ٣)|س − ٣]] = س + ٣</div>
+          <div class="step">النهاية = ٣ + ٣ = <b>٦</b></div>
+        </div></div>
+      <div class="ex" style="margin-top:6px"><div class="item"><span class="exn">٢</span> أوجد: <span class="math">[[lim:س ← −٢]] [[fr:س<sup>٢</sup> + ٥س + ٦|س + ٢]]</span></div>
+        <div class="steps">
+          <div class="step">التعويض المباشر: [[fr:٠|٠]] ⟸ عدم تعيين</div>
+          <div class="step">[[fr:(س + ٢)(س + ٣)|س + ٢]] = س + ٣</div>
+          <div class="step">النهاية = −٢ + ٣ = <b>١</b></div>
+        </div></div>
+      <div class="ex" style="margin-top:6px"><div class="item"><span class="exn">٣</span> أوجد: <span class="math">[[lim:س ← ١]] [[fr:س<sup>٢</sup> − ٣س + ٢|س<sup>٢</sup> − ١]]</span></div>
+        <div class="steps">
+          <div class="step">التعويض المباشر: [[fr:٠|٠]] ⟸ عدم تعيين</div>
+          <div class="step">[[fr:(س − ١)(س − ٢)|(س − ١)(س + ١)]] = [[fr:س − ٢|س + ١]]</div>
+          <div class="step">النهاية = [[fr:١ − ٢|١ + ١]] = <b>−[[fr:١|٢]]</b></div>
+        </div></div>
+      <div class="ex" style="margin-top:6px"><div class="item"><span class="exn">٤</span> أوجد: <span class="math">[[lim:س ← ٤]] [[fr:س<sup>٢</sup> − ١٦|س<sup>٢</sup> − س − ١٢]]</span></div>
+        <div class="steps">
+          <div class="step">التعويض المباشر: [[fr:٠|٠]] ⟸ عدم تعيين</div>
+          <div class="step">[[fr:(س − ٤)(س + ٤)|(س − ٤)(س + ٣)]] = [[fr:س + ٤|س + ٣]]</div>
+          <div class="step">النهاية = [[fr:٨|٧]] = <b>[[fr:٨|٧]]</b></div>
+        </div></div>
+      <div class="ex" style="margin-top:6px"><div class="item"><span class="exn">٥</span> أوجد: <span class="math">[[lim:س ← ٣]] [[fr:س<sup>٢</sup> − ٦س + ٩|س<sup>٢</sup> − ٩]]</span></div>
+        <div class="steps">
+          <div class="step">التعويض المباشر: [[fr:٠|٠]] ⟸ عدم تعيين</div>
+          <div class="step">[[fr:(س − ٣)<sup>٢</sup>|(س − ٣)(س + ٣)]] = [[fr:س − ٣|س + ٣]]</div>
+          <div class="step">النهاية = [[fr:٠|٦]] = <b>٠</b></div>
+        </div></div>
+    </div>
+    <div class="lbl" style="font-size:19px;margin-top:16px">المستوى الثاني: معامل س<sup>٢</sup> لا يساوي ١ ، ومجموع/فرق مكعبين</div>
+    <div class="two">
+      <div class="ex" style="margin-top:6px"><div class="item"><span class="exn">٦</span> أوجد: <span class="math">[[lim:س ← ٥]] [[fr:٢س<sup>٢</sup> − ٩س − ٥|س<sup>٢</sup> − ٢٥]]</span></div>
+        <div class="steps">
+          <div class="step">التعويض المباشر: [[fr:٠|٠]] ⟸ عدم تعيين</div>
+          <div class="step">[[fr:(٢س + ١)(س − ٥)|(س − ٥)(س + ٥)]] = [[fr:٢س + ١|س + ٥]]</div>
+          <div class="step">النهاية = <b>[[fr:١١|١٠]]</b></div>
+        </div></div>
+      <div class="ex" style="margin-top:6px"><div class="item"><span class="exn">٧</span> أوجد: <span class="math">[[lim:س ← ½]] [[fr:٢س<sup>٢</sup> + ٣س − ٢|٢س − ١]]</span></div>
+        <div class="steps">
+          <div class="step">التعويض المباشر: [[fr:٠|٠]] ⟸ عدم تعيين</div>
+          <div class="step">[[fr:(٢س − ١)(س + ٢)|٢س − ١]] = س + ٢</div>
+          <div class="step">النهاية = ½ + ٢ = <b>[[fr:٥|٢]]</b></div>
+        </div></div>
+      <div class="ex" style="margin-top:6px"><div class="item"><span class="exn">٨</span> أوجد: <span class="math">[[lim:س ← ٢]] [[fr:س<sup>٣</sup> − ٨|س − ٢]]</span></div>
+        <div class="steps">
+          <div class="step">التعويض المباشر: [[fr:٠|٠]] ⟸ عدم تعيين</div>
+          <div class="step">[[fr:(س − ٢)(س<sup>٢</sup> + ٢س + ٤)|س − ٢]] = س<sup>٢</sup> + ٢س + ٤</div>
+          <div class="step">النهاية = ٤ + ٤ + ٤ = <b>١٢</b></div>
+        </div></div>
+      <div class="ex" style="margin-top:6px"><div class="item"><span class="exn">٩</span> أوجد: <span class="math">[[lim:س ← −٣]] [[fr:س<sup>٣</sup> + ٢٧|س + ٣]]</span></div>
+        <div class="steps">
+          <div class="step">التعويض المباشر: [[fr:٠|٠]] ⟸ عدم تعيين</div>
+          <div class="step">[[fr:(س + ٣)(س<sup>٢</sup> − ٣س + ٩)|س + ٣]] = س<sup>٢</sup> − ٣س + ٩</div>
+          <div class="step">النهاية = ٩ + ٩ + ٩ = <b>٢٧</b></div>
+        </div></div>
+      <div class="ex" style="margin-top:6px"><div class="item"><span class="exn">١٠</span> أوجد: <span class="math">[[lim:س ← −١]] [[fr:س<sup>٣</sup> + ١|س<sup>٢</sup> − ١]]</span></div>
+        <div class="steps">
+          <div class="step">التعويض المباشر: [[fr:٠|٠]] ⟸ عدم تعيين</div>
+          <div class="step">[[fr:(س + ١)(س<sup>٢</sup> − س + ١)|(س + ١)(س − ١)]] = [[fr:س<sup>٢</sup> − س + ١|س − ١]]</div>
+          <div class="step">النهاية = [[fr:٣|−٢]] = <b>−[[fr:٣|٢]]</b></div>
+        </div></div>
+    </div>
+    <div class="lbl" style="font-size:19px;margin-top:16px">المستوى الثالث: عامل مشترك، تحليل متكرر، وتجميع</div>
+    <div class="two">
+      <div class="ex" style="margin-top:6px"><div class="item"><span class="exn">١١</span> أوجد: <span class="math">[[lim:س ← ٠]] [[fr:س<sup>٣</sup> − ٤س|س<sup>٢</sup> + ٢س]]</span></div>
+        <div class="steps">
+          <div class="step">التعويض المباشر: [[fr:٠|٠]] ⟸ عدم تعيين</div>
+          <div class="step">[[fr:س(س − ٢)(س + ٢)|س(س + ٢)]] = س − ٢</div>
+          <div class="step">النهاية = <b>−٢</b></div>
+        </div></div>
+      <div class="ex" style="margin-top:6px"><div class="item"><span class="exn">١٢</span> أوجد: <span class="math">[[lim:س ← ٢]] [[fr:س<sup>٤</sup> − ١٦|س − ٢]]</span></div>
+        <div class="steps">
+          <div class="step">التعويض المباشر: [[fr:٠|٠]] ⟸ عدم تعيين</div>
+          <div class="step">[[fr:(س − ٢)(س + ٢)(س<sup>٢</sup> + ٤)|س − ٢]] = (س + ٢)(س<sup>٢</sup> + ٤)</div>
+          <div class="step">النهاية = ٤ × ٨ = <b>٣٢</b></div>
+        </div></div>
+      <div class="ex" style="margin-top:6px"><div class="item"><span class="exn">١٣</span> أوجد: <span class="math">[[lim:س ← ٢]] [[fr:س<sup>٢</sup> + س − ٦|س<sup>٣</sup> − ٨]]</span></div>
+        <div class="steps">
+          <div class="step">التعويض المباشر: [[fr:٠|٠]] ⟸ عدم تعيين</div>
+          <div class="step">[[fr:(س − ٢)(س + ٣)|(س − ٢)(س<sup>٢</sup> + ٢س + ٤)]] = [[fr:س + ٣|س<sup>٢</sup> + ٢س + ٤]]</div>
+          <div class="step">النهاية = <b>[[fr:٥|١٢]]</b></div>
+        </div></div>
+      <div class="ex" style="margin-top:6px"><div class="item"><span class="exn">١٤</span> أوجد: <span class="math">[[lim:س ← ١]] [[fr:س<sup>٣</sup> − س<sup>٢</sup> − س + ١|س<sup>٢</sup> − ١]]</span></div>
+        <div class="steps">
+          <div class="step">التعويض المباشر: [[fr:٠|٠]] ⟸ عدم تعيين</div>
+          <div class="step">[[fr:(س − ١)<sup>٢</sup>(س + ١)|(س − ١)(س + ١)]] = س − ١</div>
+          <div class="step">النهاية = <b>٠</b></div>
+        </div></div>
+    </div>
+  </section>
+
 
   <!-- ===== REVIEW ===== -->
   <section class="sec" id="rv">
